@@ -7,7 +7,7 @@ methods, QRC, PSM† and QBN†.
 
 **Authors:** Debraj Chakraborty, Dominik Wagner, Leon Witzman, Luke Ong
 
-Published at AAMAS 2027; see [Citation](#citation).
+<!-- Published at AAMAS 2027; see [Citation](#citation). -->
 
 ## Contents
 
@@ -67,7 +67,7 @@ docker run --rm -it qrc-aamas2027 bash                              # a shell fo
 To keep the logs of runs started in the container, mount a folder and point `OUT` at it, for example
 `docker run --rm -it -v "$PWD/logs_new:/app/logs_new" qrc-aamas2027 bash` and `OUT=logs_new/v3`.
 
-A prebuilt image is archived on Zenodo: ZENODO-LINK-TODO. Download `qrc-aamas2027.tar.gz` from that page, then load
+A prebuilt image is archived on Zenodo: [ZENODO-LINK](https://doi.org/10.5281/zenodo.20084734). Download `qrc-aamas2027.tar.gz` from that page, then load
 and run it:
 
 ```bash
@@ -195,7 +195,7 @@ python roomba2d.py --train --seed 0 --timesteps 600000 --model rppo_roomba2d_bum
 python lightdark.py --train --seed 0 --timesteps 400000 --model rppo_lightdark_s0
 ```
 
-## Citation
+<!-- ## Citation
 
 ```bibtex
 @inproceedings{chakraborty2027blackbox,
@@ -206,13 +206,11 @@ python lightdark.py --train --seed 0 --timesteps 400000 --model rppo_lightdark_s
   publisher = {IFAAMAS},
   year      = {2027}
 }
-```
+``` -->
 
 ## Use of AI tools
 
 An AI coding assistant was used to help write, debug and clean-up the code in this repository. The authors are
 responsible for the code and for the reported results.
 
-## Licence
 
-MIT; see `LICENSE`.
