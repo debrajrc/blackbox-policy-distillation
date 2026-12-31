@@ -5,6 +5,10 @@ This repository contains the code and the experiment logs behind every table and
 k = 2, 3, 4), Evidence (signal-to-noise 1.5, 0.75, 0.4), Thermostat, Roomba and Light-Dark — and the three
 methods, QRC, PSM† and QBN†.
 
+**Authors:** Debraj Chakraborty, Dominik Wagner, Leon Witzman, Luke Ong
+
+Published at AAMAS 2027; see [Citation](#citation).
+
 ## Contents
 
 | Path | What it is |
@@ -49,6 +53,29 @@ the reporting scripts were also run with Python 3.14 on macOS.
 ```bash
 python -m venv venv && source venv/bin/activate && pip install -r requirements.txt
 ```
+
+### Docker
+
+Alternatively, build an image with the same package versions (Python 3.12, CPU-only PyTorch):
+
+```bash
+docker build -t qrc-aamas2027 .
+docker run --rm -v "$PWD/exhibits:/app/exhibits" qrc-aamas2027      # regenerates every table and figure into ./exhibits
+docker run --rm -it qrc-aamas2027 bash                              # a shell for the commands of Section 2
+```
+
+To keep the logs of runs started in the container, mount a folder and point `OUT` at it, for example
+`docker run --rm -it -v "$PWD/logs_new:/app/logs_new" qrc-aamas2027 bash` and `OUT=logs_new/v3`.
+
+A prebuilt image is archived on Zenodo: ZENODO-LINK-TODO. Download `qrc-aamas2027.tar.gz` from that page, then load
+and run it:
+
+```bash
+docker load -i qrc-aamas2027.tar.gz
+mkdir -p exhibits && docker run --rm -v "$PWD/exhibits:/app/exhibits" qrc-aamas2027
+```
+
+The image contains the code, the logs and the teachers, so it needs no checkout of this repository.
 
 ## 1. Regenerate the tables and figures from the logs (minutes)
 
@@ -166,6 +193,19 @@ EV_BETA=0.08 python evidence_corridor.py --train --seed 0 --timesteps 600000  # 
 python thermostat.py --train --seed 0 --timesteps 400000 --model rppo_thermostat_s0
 python roomba2d.py --train --seed 0 --timesteps 600000 --model rppo_roomba2d_bumper_s0
 python lightdark.py --train --seed 0 --timesteps 400000 --model rppo_lightdark_s0
+```
+
+## Citation
+
+```bibtex
+@inproceedings{chakraborty2027blackbox,
+  title     = {Black-Box Distillation of {POMDP} Controllers into Certified Symbolic Policies},
+  author    = {Chakraborty, Debraj and Wagner, Dominik and Witzman, Leon and Ong, Luke},
+  booktitle = {Proceedings of the 26th International Conference on Autonomous Agents and Multiagent Systems (AAMAS 2027)},
+  address   = {Hanoi, Vietnam},
+  publisher = {IFAAMAS},
+  year      = {2027}
+}
 ```
 
 ## Use of AI tools
