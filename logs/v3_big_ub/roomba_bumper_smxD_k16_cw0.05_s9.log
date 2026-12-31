@@ -1,0 +1,220 @@
+============================================================
+  BENCHMARK: Roomba2D-Bumper   (γ=0.95, H=60)
+============================================================
+
+  Teacher return : 5.074 ± 2.542
+  Random  return : -6.563 ± 4.140   (floor)
+
+  STAGE 2 — BLACK-BOX STATE-MACHINE SYNTHESIS (Inala et al. 2020 student, K=16 modes, affine grammar, max 64 tests/switch)
+  [statemachine] grammar=affine  max_tests=64  K=16 (used 14)  segments=118 over 60 episodes  beta=0.3713  loglik=1034.0
+    m_s: -> m12 by default
+       -> m3 if (o[0]>=1.000 ? Switch : Stay)
+       -> m1 if (o[0]>=1.000 ? Switch : Stay)
+       -> m7 if (o[0]>=1.000 ? Switch : Stay)
+       -> m6 if (o[0]>=1.000 ? Switch : Stay)
+    m0: a=[[0.0], [0.0]]@o+[1.0, -0.291]
+       -> m4 if (o[0]>=1.000 ? Switch : Stay)
+       -> m14 if (o[0]>=1.000 ? Switch : Stay)
+    m1: a=[[0.0], [0.017]]@o+[1.0, 0.983]
+    m2: a=[[-0.07], [-0.0]]@o+[-0.93, 1.0]
+       -> m15 if (o[0]<=0.000 ? Switch : Stay)
+       -> m8 if (o[0]<=0.000 ? Switch : Stay)
+    m3: a=[[-1.965], [0.008]]@o+[0.999, 0.992]
+    m4: a=[[0.0], [0.0]]@o+[1.0, 0.403]
+    m5: a=[[0.0], [0.0]]@o+[0.177, 1.0]
+       -> m1 if (o[0]<=0.000 ? Switch : Stay)
+       -> m3 if (o[0]>=1.000 ? Switch : Stay)
+       -> m6 if (o[0]>=1.000 ? Switch : Stay)
+    m6: a=[[-1.536], [0.011]]@o+[0.999, 0.989]
+    m7: a=[[0.202], [-0.0]]@o+[-0.899, 1.0]
+       -> m5 if (o[0]<=0.000 ? Switch : Stay)
+    m8: a=[[0.0], [0.0]]@o+[0.536, 1.0]
+    m9: a=[[0.0], [0.0]]@o+[1.0, -0.163]
+    m10: a=[[-0.229], [0.0]]@o+[-0.771, 1.0]
+       -> m3 if (o[0]>=1.000 ? Switch : Stay)
+       -> m1 if (o[0]>=1.000 ? Switch : Stay)
+       -> m6 if (o[0]>=1.000 ? Switch : Stay)
+    m12: a=[[0.0], [0.018]]@o+[1.0, 0.962]
+       -> m0 if (o[0]>=1.000 ? Switch : Stay)
+       -> m2 if (o[0]>=1.000 ? Switch : Stay)
+       -> m9 if (o[0]>=1.000 ? Switch : Stay)
+       -> m10 if (o[0]>=1.000 ? Switch : Stay)
+    m14: a=[[0.0], [0.0]]@o+[1.0, 0.403]
+    m15: a=[[0.048], [0.0]]@o+[0.836, 0.999]
+    [statemachine] round 0  |Q|=15  validation return = 3.510 ± 2.299
+    [statemachine] CE round 1: queried teacher 604 steps (161 disagreements)
+  [statemachine] grammar=affine  max_tests=64  K=16 (used 15)  segments=205 over 120 episodes  beta=0.3713  loglik=2398.5
+    m_s: -> m13 by default
+       -> m0 if (o[0]<=0.000 ? Switch : Stay)
+       -> m12 if (o[0]>=1.000 ? Switch : Stay)
+       -> m1 if (o[0]>=1.000 ? Switch : Stay)
+       -> m14 if (o[0]>=1.000 ? Switch : Stay)
+       -> m6 if (o[0]>=1.000 ? Switch : Stay)
+    m0: a=[[0.0], [0.027]]@o+[1.0, 0.972]
+       -> m3 if (o[0]>=1.000 ? Switch : Stay)
+       -> m10 if (o[0]>=1.000 ? Switch : Stay)
+       -> m2 if (o[0]>=1.000 ? Switch : Stay)
+       -> m4 if (o[0]>=1.000 ? Switch : Stay)
+       -> m5 if (o[0]>=1.000 ? Switch : Stay)
+       -> m8 if (o[0]>=1.000 ? Switch : Stay)
+    m1: a=[[-1.982], [0.005]]@o+[0.998, 0.995]
+    m2: a=[[-0.0], [1.296]]@o+[1.0, -0.299]
+       -> m7 if (o[0]<=0.000 ? Switch : Stay)
+    m3: a=[[-0.121], [0.0]]@o+[-0.878, 1.0]
+       -> m9 if (o[0]<=0.000 ? Switch : Stay)
+    m4: a=[[0.0], [0.0]]@o+[1.0, -0.166]
+    m5: a=[[0.0], [1.381]]@o+[1.0, -0.382]
+    m6: a=[[-1.982], [0.005]]@o+[0.998, 0.995]
+    m7: a=[[0.0], [0.0]]@o+[1.0, 0.404]
+    m8: a=[[0.0], [0.0]]@o+[1.0, -0.298]
+       -> m7 if (o[0]>=1.000 ? Switch : Stay)
+    m9: a=[[0.003], [0.0]]@o+[0.735, 1.0]
+    m10: a=[[0.0], [0.98]]@o+[1.0, 0.018]
+    m11: a=[[-0.0], [0.0]]@o+[0.177, 1.0]
+       -> m13 if (o[0]<=0.000 ? Switch : Stay)
+       -> m0 if (o[0]<=0.000 ? Switch : Stay)
+    m12: a=[[-1.982], [0.005]]@o+[0.998, 0.995]
+    m13: a=[[-1.449], [0.042]]@o+[0.999, 0.955]
+       -> m5 if (o[0]>=1.000 ? Switch : Stay)
+       -> m2 if (o[0]>=1.000 ? Switch : Stay)
+       -> m4 if (o[0]>=1.000 ? Switch : Stay)
+       -> m8 if (o[0]>=1.000 ? Switch : Stay)
+       -> m3 if (o[0]>=1.000 ? Switch : Stay)
+    m14: a=[[0.199], [-0.0]]@o+[-0.9, 1.0]
+       -> m11 if (o[0]<=0.000 ? Switch : Stay)
+    [statemachine] round 1  |Q|=16  validation return = 3.361 ± 3.217
+    [statemachine] CE round 2: queried teacher 589 steps (165 disagreements)
+  [statemachine] grammar=affine  max_tests=64  K=16 (used 14)  segments=287 over 180 episodes  beta=0.3713  loglik=3699.5
+    m_s: -> m0 by default
+       -> m10 if (o[0]>=1.000 ? Switch : Stay)
+       -> m11 if (o[0]>=1.000 ? Switch : Stay)
+       -> m14 if (o[0]>=1.000 ? Switch : Stay)
+       -> m15 if (o[0]>=1.000 ? Switch : Stay)
+       -> m5 if (o[0]>=1.000 ? Switch : Stay)
+       -> m3 if (o[0]>=1.000 ? Switch : Stay)
+       -> m12 if (o[0]>=1.000 ? Switch : Stay)
+    m0: a=[[0.0], [0.027]]@o+[1.0, 0.959]
+       -> m6 if (o[0]>=1.000 ? Switch : Stay)
+       -> m3 if (o[0]>=1.000 ? Switch : Stay)
+       -> m13 if (o[0]>=1.000 ? Switch : Stay)
+       -> m2 if (o[0]>=1.000 ? Switch : Stay)
+       -> m4 if (o[0]>=1.000 ? Switch : Stay)
+    m2: a=[[0.0], [0.906]]@o+[1.0, 0.092]
+    m3: a=[[-0.066], [0.0]]@o+[-0.9, 1.0]
+       -> m9 if (o[0]<=0.000 ? Switch : Stay)
+    m4: a=[[0.0], [0.0]]@o+[1.0, -0.173]
+    m5: a=[[-1.986], [0.007]]@o+[0.997, 0.993]
+    m6: a=[[0.0], [1.374]]@o+[1.0, -0.375]
+    m8: a=[[0.0], [0.0]]@o+[1.0, 0.404]
+    m9: a=[[0.0], [0.0]]@o+[0.256, 1.0]
+       -> m0 if (o[0]<=0.000 ? Switch : Stay)
+       -> m14 if (o[0]>=1.000 ? Switch : Stay)
+    m10: a=[[-1.725], [0.006]]@o+[0.998, 0.994]
+       -> m15 if (o[0]>=1.000 ? Switch : Stay)
+       -> m3 if (o[0]>=1.000 ? Switch : Stay)
+    m11: a=[[-1.986], [0.007]]@o+[0.997, 0.993]
+    m12: a=[[-1.986], [0.007]]@o+[0.997, 0.993]
+    m13: a=[[0.0], [1.31]]@o+[1.0, -0.312]
+       -> m8 if (o[0]<=0.000 ? Switch : Stay)
+    m14: a=[[0.001], [0.022]]@o+[0.999, 0.978]
+    m15: a=[[0.201], [0.0]]@o+[-0.9, 1.0]
+       -> m9 if (o[0]<=0.000 ? Switch : Stay)
+    [statemachine] round 2  |Q|=15  validation return = 3.529 ± 2.287
+    [statemachine] CE round 3: queried teacher 614 steps (139 disagreements)
+  [statemachine] grammar=affine  max_tests=64  K=16 (used 13)  segments=372 over 240 episodes  beta=0.3713  loglik=4913.4
+    m_s: -> m9 by default
+       -> m2 if (o[0]>=1.000 ? Switch : Stay)
+       -> m5 if (o[0]>=1.000 ? Switch : Stay)
+       -> m12 if (o[0]>=1.000 ? Switch : Stay)
+       -> m1 if (o[0]>=1.000 ? Switch : Stay)
+       -> m15 if (o[0]>=1.000 ? Switch : Stay)
+       -> m4 if (o[0]>=1.000 ? Switch : Stay)
+    m0: a=[[0.0], [1.361]]@o+[1.0, -0.362]
+    m1: a=[[0.001], [0.016]]@o+[0.999, 0.983]
+       -> m7 if (o[0]>=1.000 ? Switch : Stay)
+    m2: a=[[-1.982], [0.003]]@o+[0.997, 0.997]
+    m3: a=[[0.0], [0.0]]@o+[1.0, -0.29]
+       -> m8 if (o[0]<=0.000 ? Switch : Stay)
+    m4: a=[[-0.066], [0.0]]@o+[-0.9, 1.0]
+       -> m6 if (o[0]<=0.000 ? Switch : Stay)
+    m5: a=[[-1.982], [0.003]]@o+[0.997, 0.997]
+    m6: a=[[0.0], [0.0]]@o+[0.249, 1.0]
+       -> m9 if (o[0]<=0.000 ? Switch : Stay)
+       -> m1 if (o[0]>=1.000 ? Switch : Stay)
+    m7: a=[[0.0], [1.035]]@o+[1.0, -0.038]
+    m8: a=[[0.0], [0.0]]@o+[1.0, 0.404]
+    m9: a=[[-1.454], [0.039]]@o+[0.999, 0.958]
+       -> m0 if (o[0]>=1.000 ? Switch : Stay)
+       -> m10 if (o[0]>=1.000 ? Switch : Stay)
+       -> m4 if (o[0]>=1.000 ? Switch : Stay)
+       -> m7 if (o[0]>=1.000 ? Switch : Stay)
+       -> m3 if (o[0]>=1.000 ? Switch : Stay)
+    m10: a=[[-0.0], [1.361]]@o+[1.0, -0.362]
+    m12: a=[[-1.982], [0.003]]@o+[0.997, 0.997]
+    m15: a=[[0.201], [0.0]]@o+[-0.9, 1.0]
+       -> m6 if (o[0]<=0.000 ? Switch : Stay)
+    [statemachine] round 3  |Q|=14  validation return = -0.011 ± 7.778
+    [statemachine] CE round 4: queried teacher 987 steps (612 disagreements)
+  [statemachine] grammar=affine  max_tests=64  K=16 (used 13)  segments=470 over 300 episodes  beta=0.3713  loglik=7568.0
+    m_s: -> m5 by default
+       -> m6 if (o[0]>=1.000 ? Switch : Stay)
+       -> m0 if (o[0]>=1.000 ? Switch : Stay)
+       -> m4 if (o[0]>=1.000 ? Switch : Stay)
+       -> m1 if (o[0]>=1.000 ? Switch : Stay)
+       -> m12 if (o[0]>=1.000 ? Switch : Stay)
+    m0: a=[[-1.98], [0.007]]@o+[0.997, 0.993]
+    m1: a=[[0.001], [0.018]]@o+[0.999, 0.982]
+    m2: a=[[-0.0], [1.359]]@o+[1.0, -0.359]
+    m3: a=[[0.0], [0.0]]@o+[1.0, -0.29]
+       -> m7 if (o[0]<=0.000 ? Switch : Stay)
+    m4: a=[[-0.036], [0.0]]@o+[-0.93, 1.0]
+       -> m9 if (o[0]<=0.000 ? Switch : Stay)
+    m5: a=[[-1.454], [0.037]]@o+[0.999, 0.96]
+       -> m2 if (o[0]>=1.000 ? Switch : Stay)
+       -> m4 if (o[0]>=1.000 ? Switch : Stay)
+       -> m8 if (o[0]>=1.000 ? Switch : Stay)
+       -> m10 if (o[0]>=1.000 ? Switch : Stay)
+       -> m11 if (o[0]>=1.000 ? Switch : Stay)
+       -> m3 if (o[0]>=1.000 ? Switch : Stay)
+    m6: a=[[-1.98], [0.007]]@o+[0.997, 0.993]
+    m7: a=[[0.0], [0.0]]@o+[1.0, 0.404]
+    m8: a=[[0.0], [1.359]]@o+[1.0, -0.359]
+    m9: a=[[0.0], [0.0]]@o+[0.249, 1.0]
+       -> m5 if (o[0]<=0.000 ? Switch : Stay)
+       -> m1 if (o[0]>=1.000 ? Switch : Stay)
+    m10: a=[[0.0], [1.359]]@o+[1.0, -0.359]
+    m11: a=[[0.0], [1.035]]@o+[1.0, -0.038]
+    m12: a=[[-1.98], [0.007]]@o+[0.997, 0.993]
+    [statemachine] round 4  |Q|=14  validation return = -0.012 ± 7.779
+LEARN_STATS iterations=5 status=statemachine Q=15 time=20.4 queries=0 query_steps=3346 ce_steps=1077
+PSM_DAGGER_TRACE r0:Q=15:ret=3.510±2.299 ; r1:Q=16:ret=3.361±3.217 ; r2:Q=15:ret=3.529±2.287 ; r3:Q=14:ret=-0.011±7.778 ; r4:Q=14:ret=-0.012±7.779
+
+  Distilled (statemachine) in 20.4s   |Q|=15
+  Student return : 3.856 ± 2.240
+
+  STAGE 3 — pessimistic grid certificate (cw=0.05, threshold=0.0)
+  [Roomba2D-Bumper] cells=24000 modes=1 |Q|=15->6 (minimised) entries=145180 obs_slices=8 succ=box  built in 50.8s
+    iter    0  delta=210.000000
+    iter   50  delta=16.158445
+    iter   72  delta=0.000000
+
+========================================================
+  Roomba2D-Bumper — pessimistic grid certificate
+  cont-cells=24000×modes=1  |Q|=15->6  cw=0.05
+  V_cert (q_init) = 2.5269   threshold 0.0  CERTIFIED ✓
+  V_ub   (q_init) = 3.9110
+========================================================
+  cw=0.05  V_cert=2.5269  CERTIFIED ✓  (52.3s)
+VERIFY_INFO cw=0.05 q_raw=15 q_min=6 cells=24000
+VERIFY_UB cw=0.05 v_cert=2.5269 v_ub=3.9110
+REACH_INFO cw=0.05 p_reach=1.0000 p_safe=1.0000 radius=native (1.3s)
+REACH_UB cw=0.05 p_reach=1.0000 p_reach_ub=1.0000 radius=native
+
+============================================================
+  SUMMARY — Roomba2D-Bumper
+============================================================
+  Random  :   -6.563 ± 4.14
+  Student :    3.856 ± 2.24   (|Q|=15, distiller=statemachine)
+  Teacher :    5.074 ± 2.54
+  V_cert  :    2.527   CERTIFIED ✓
+RESULT,roomba_bumper,statemachine,16,15,5.074,2.542,-6.563,4.140,3.856,2.240,2.5269,1,20.4,52.3,linear

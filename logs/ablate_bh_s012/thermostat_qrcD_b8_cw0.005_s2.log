@@ -1,0 +1,48 @@
+============================================================
+  BENCHMARK: Thermostat   (γ=0.95, H=60)
+============================================================
+
+  Teacher return : 19.703 ± 0.086
+  Random  return : 12.031 ± 6.472   (floor)
+
+  STAGE 2 — QRC quantized recurrent controller (Bh=8, |Q|<=3^8, recurrent behavioural cloning)
+    [qrc] round 0 [BC(before)]  MSE=0.0286  |Q|=58  eval return = 18.656 ± 0.131  (data steps=3600)
+    [qrc] DAgger round 0: queried teacher 3600 steps, 2245 CEs, aggregated 60 trajs / 3600 steps
+    [qrc] round 1 [CE1]  MSE=0.0215  |Q|=87  eval return = 18.716 ± 0.112  (data steps=7200)
+    [qrc] DAgger round 1: queried teacher 3600 steps, 1845 CEs, aggregated 60 trajs / 3600 steps
+    [qrc] round 2 [CE2]  MSE=0.0148  |Q|=81  eval return = 18.798 ± 0.088  (data steps=10800)
+    [qrc] DAgger round 2: queried teacher 3600 steps, 1089 CEs, aggregated 60 trajs / 3600 steps
+    [qrc] round 3 [CE3]  MSE=0.0128  |Q|=63  eval return = 18.805 ± 0.106  (data steps=14400)
+    [qrc] DAgger round 3: queried teacher 3600 steps, 1102 CEs, aggregated 60 trajs / 3600 steps
+    [qrc] round 4 [CE4(after)]  MSE=0.0171  |Q|=70  eval return = 18.798 ± 0.089  (data steps=18000)
+  [qrc] Bh=8 (cap 3^8=6561) recurrent-BC memory -> 70 reachable codes, |Q|=63, init=q2281, 18000 steps (dagger_rounds=4, ce_only=False), action_map=linear
+LEARN_STATS iterations=5 status=qrc Q=63 time=79.2 queries=0 query_steps=18000 ce_steps=6281
+QRC_DAGGER_TRACE r0(BC(before)):Q=58:ret=18.656±0.131 ; r1(CE1):Q=87:ret=18.716±0.112 ; r2(CE2):Q=81:ret=18.798±0.088 ; r3(CE3):Q=63:ret=18.805±0.106 ; r4(CE4(after)):Q=70:ret=18.798±0.089
+
+  Distilled (qrc) in 79.2s   |Q|=63
+  Student return : 19.710 ± 0.094
+PHAT eta_frac=0.25 p_hat=0.9240 n=500 step_rate=0.1019 mean_err=0.1169 steps=30000
+
+  STAGE 3 — pessimistic grid certificate (cw=0.005, threshold=0.0)
+  [Thermostat] cells=200 modes=2 |Q|=63->63 (minimised) entries=159538 obs_slices=8 succ=box  built in 84.5s
+    iter    0  delta=0.997780
+    iter   50  delta=0.074935
+    iter  100  delta=0.005766
+    iter  135  delta=0.000958
+
+========================================================
+  Thermostat — pessimistic grid certificate
+  cont-cells=200×modes=2  |Q|=63->63  cw=0.005
+  V_cert (q_init) = 19.3818   threshold 0.0  CERTIFIED ✓
+========================================================
+  cw=0.005  V_cert=19.3818  CERTIFIED ✓  (88.1s)
+VERIFY_INFO cw=0.005 q_raw=63 q_min=63 cells=200
+
+============================================================
+  SUMMARY — Thermostat
+============================================================
+  Random  :   12.031 ± 6.47
+  Student :   19.710 ± 0.09   (|Q|=63, distiller=qrc)
+  Teacher :   19.703 ± 0.09
+  V_cert  :   19.382   CERTIFIED ✓
+RESULT,thermostat,qrc,3,63,19.703,0.086,12.031,6.472,19.710,0.094,19.3818,1,79.2,88.1,linear

@@ -1,0 +1,87 @@
+============================================================
+  BENCHMARK: Roomba2D-Bumper   (γ=0.95, H=60)
+============================================================
+
+  Teacher return : 5.074 ± 2.542
+  Random  return : -6.297 ± 4.066   (floor)
+
+  STAGE 2 — WHITE-BOX QBN (bits=7)
+qbn.py:138: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  running += float(loss) * len(xb)
+    [qbn] epoch    0  recon MSE = 1.0059
+    [qbn] epoch   80  recon MSE = 0.0712
+    [qbn] epoch  160  recon MSE = 0.0515
+    [qbn] epoch  240  recon MSE = 0.0407
+    [qbn] epoch  320  recon MSE = 0.0305
+    [qbn] epoch  399  recon MSE = 0.0245
+  [qbn] Bh=7 (cap 3^7=2187) -> 35 reachable codes, |Q|=35, init=q1460, 552 steps, action_map=linear
+    [qbn] round 0  |Q|=35  validation return = 4.657 ± 3.168
+    [qbn] CE round 1: queried teacher 635 steps (67 disagreements)
+    [qbn] epoch    0  recon MSE = 0.5035
+    [qbn] epoch   80  recon MSE = 0.0405
+    [qbn] epoch  160  recon MSE = 0.0368
+    [qbn] epoch  240  recon MSE = 0.0299
+    [qbn] epoch  320  recon MSE = 0.0245
+    [qbn] epoch  399  recon MSE = 0.0277
+  [qbn] Bh=7 (cap 3^7=2187) -> 48 reachable codes, |Q|=48, init=q1703, 1187 steps, action_map=linear
+    [qbn] round 1  |Q|=48  validation return = 4.233 ± 4.334
+    [qbn] CE round 2: queried teacher 646 steps (72 disagreements)
+    [qbn] epoch    0  recon MSE = 0.1844
+    [qbn] epoch   80  recon MSE = 0.0251
+    [qbn] epoch  160  recon MSE = 0.0200
+    [qbn] epoch  240  recon MSE = 0.0211
+    [qbn] epoch  320  recon MSE = 0.0163
+    [qbn] epoch  399  recon MSE = 0.0126
+  [qbn] Bh=7 (cap 3^7=2187) -> 59 reachable codes, |Q|=59, init=q1460, 1833 steps, action_map=linear
+    [qbn] round 2  |Q|=59  validation return = 4.745 ± 3.499
+    [qbn] CE round 3: queried teacher 599 steps (4 disagreements)
+    [qbn] epoch    0  recon MSE = 0.0081
+    [qbn] epoch   80  recon MSE = 0.0102
+    [qbn] epoch  160  recon MSE = 0.0089
+    [qbn] epoch  240  recon MSE = 0.0103
+    [qbn] epoch  320  recon MSE = 0.0084
+    [qbn] epoch  399  recon MSE = 0.0078
+  [qbn] Bh=7 (cap 3^7=2187) -> 68 reachable codes, |Q|=68, init=q1460, 2432 steps, action_map=linear
+    [qbn] round 3  |Q|=68  validation return = 4.720 ± 3.122
+    [qbn] CE round 4: queried teacher 700 steps (111 disagreements)
+    [qbn] epoch    0  recon MSE = 0.0105
+    [qbn] epoch   80  recon MSE = 0.0107
+    [qbn] epoch  160  recon MSE = 0.0100
+    [qbn] epoch  240  recon MSE = 0.0127
+    [qbn] epoch  320  recon MSE = 0.0122
+    [qbn] epoch  399  recon MSE = 0.0061
+  [qbn] Bh=7 (cap 3^7=2187) -> 73 reachable codes, |Q|=73, init=q1703, 3132 steps, action_map=linear
+    [qbn] round 4  |Q|=73  validation return = 4.715 ± 3.539
+LEARN_STATS iterations=5 status=qbn Q=59 queries=0 query_steps=3132 ce_steps=254
+QBN_DAGGER_TRACE r0:Q=35:ret=4.657±3.168 ; r1:Q=48:ret=4.233±4.334 ; r2:Q=59:ret=4.745±3.499 ; r3:Q=68:ret=4.720±3.122 ; r4:Q=73:ret=4.715±3.539
+
+  Distilled (qbn) in 18.1s   |Q|=59
+  Student return : 5.070 ± 2.544
+PHAT eta_frac=0.25 p_hat=0.0600 n=100 step_rate=0.0061 mean_err=0.0058 steps=989
+
+  STAGE 3 — pessimistic grid certificate (cw=0.05, threshold=0.0)
+  [Roomba2D-Bumper] cells=24000 modes=1 |Q|=59->36 (minimised) entries=871080 obs_slices=8 succ=box  built in 194.3s
+    iter    0  delta=210.000000
+    iter   50  delta=0.761755
+    iter  100  delta=0.052693
+    iter  150  delta=0.004054
+    iter  178  delta=0.000964
+
+========================================================
+  Roomba2D-Bumper — pessimistic grid certificate
+  cont-cells=24000×modes=1  |Q|=59->36  cw=0.05
+  V_cert (q_init) = 1.0316   threshold 0.0  CERTIFIED ✓
+========================================================
+  cw=0.05  V_cert=1.0316  CERTIFIED ✓  (210.1s)
+VERIFY_INFO cw=0.05 q_raw=59 q_min=36 cells=24000
+REACH_INFO cw=0.05 p_reach=0.8885 p_safe=0.8885 radius=native (16.1s)
+
+============================================================
+  SUMMARY — Roomba2D-Bumper
+============================================================
+  Random  :   -6.297 ± 4.07
+  Student :    5.070 ± 2.54   (|Q|=59, distiller=qbn)
+  Teacher :    5.074 ± 2.54
+  V_cert  :    1.032   CERTIFIED ✓
+RESULT,roomba_bumper,qbn,7,59,5.074,2.542,-6.297,4.066,5.070,2.544,1.0316,1,18.1,210.1,linear

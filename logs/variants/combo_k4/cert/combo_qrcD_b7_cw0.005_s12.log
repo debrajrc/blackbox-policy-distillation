@@ -1,0 +1,53 @@
+============================================================
+  BENCHMARK: ComboCorridor(k=4)   (γ=0.97, H=100)
+============================================================
+
+  Teacher return : 25.207 ± 2.605
+  Random  return : 7.250 ± 6.874   (floor)
+
+  STAGE 2 — QRC quantized recurrent controller (Bh=7, |Q|<=3^7, recurrent behavioural cloning)
+    [qrc] round 0 [BC(before)]  MSE=0.0040  |Q|=189  eval return = 15.668 ± 9.986  (data steps=6000)
+    [qrc] DAgger round 0: queried teacher 6000 steps, 3364 CEs, aggregated 60 trajs / 6000 steps
+    [qrc] round 1 [CE1]  MSE=0.0107  |Q|=337  eval return = 15.089 ± 7.675  (data steps=12000)
+    [qrc] DAgger round 1: queried teacher 6000 steps, 2190 CEs, aggregated 60 trajs / 6000 steps
+    [qrc] round 2 [CE2]  MSE=0.0112  |Q|=521  eval return = 15.314 ± 7.535  (data steps=18000)
+    [qrc] DAgger round 2: queried teacher 6000 steps, 2896 CEs, aggregated 60 trajs / 6000 steps
+    [qrc] round 3 [CE3]  MSE=0.0136  |Q|=261  eval return = 15.605 ± 8.396  (data steps=24000)
+    [qrc] DAgger round 3: queried teacher 6000 steps, 3232 CEs, aggregated 60 trajs / 6000 steps
+venv/lib/python3.12/site-packages/sklearn/tree/_classes.py:297: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+    [qrc] round 4 [CE4(after)]  MSE=0.0143  |Q|=294  eval return = 15.277 ± 7.950  (data steps=30000)
+venv/lib/python3.12/site-packages/sklearn/tree/_classes.py:297: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+  [qrc] Bh=7 (cap 3^7=2187) recurrent-BC memory -> 294 reachable codes, |Q|=189, init=q1434, 30000 steps (dagger_rounds=4, ce_only=False), action_map=linear
+LEARN_STATS iterations=5 status=qrc Q=189 time=76.7 queries=0 query_steps=30000 ce_steps=11682
+QRC_DAGGER_TRACE r0(BC(before)):Q=189:ret=15.668±9.986 ; r1(CE1):Q=337:ret=15.089±7.675 ; r2(CE2):Q=521:ret=15.314±7.535 ; r3(CE3):Q=261:ret=15.605±8.396 ; r4(CE4(after)):Q=294:ret=15.277±7.950
+
+  Distilled (qrc) in 76.7s   |Q|=189
+  Student return : 17.600 ± 9.865
+
+  STAGE 3 — pessimistic grid certificate (cw=0.005, threshold=0.0)
+  [ComboCorridor(k=4)] cells=400 modes=16 |Q|=189->172 (minimised) entries=11020736 obs_slices=8 succ=box  built in 3827.8s
+    iter    0  delta=0.999885
+    iter   50  delta=0.218007
+    iter  100  delta=0.047536
+    iter  150  delta=0.010365
+    iter  200  delta=0.002260
+    iter  227  delta=0.000993
+
+========================================================
+  ComboCorridor(k=4) — pessimistic grid certificate
+  cont-cells=400×modes=16  |Q|=189->172  cw=0.005
+  V_cert (q_init) = 13.3731   threshold 0.0  CERTIFIED ✓
+========================================================
+  cw=0.005  V_cert=13.3731  CERTIFIED ✓  (4092.9s)
+VERIFY_INFO cw=0.005 q_raw=189 q_min=172 cells=400
+
+============================================================
+  SUMMARY — ComboCorridor(k=4)
+============================================================
+  Random  :    7.250 ± 6.87
+  Student :   17.600 ± 9.87   (|Q|=189, distiller=qrc)
+  Teacher :   25.207 ± 2.60
+  V_cert  :   13.373   CERTIFIED ✓
+RESULT,combo,qrc,3,189,25.207,2.605,7.250,6.874,17.600,9.865,13.3731,1,76.7,4092.9,linear

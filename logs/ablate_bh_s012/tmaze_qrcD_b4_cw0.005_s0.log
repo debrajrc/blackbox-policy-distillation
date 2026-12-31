@@ -1,0 +1,48 @@
+============================================================
+  BENCHMARK: HeavenHell   (γ=0.95, H=60)
+============================================================
+
+  Teacher return : 18.810 ± 0.189
+  Random  return : 6.715 ± 3.974   (floor)
+
+  STAGE 2 — QRC quantized recurrent controller (Bh=4, |Q|<=3^4, recurrent behavioural cloning)
+    [qrc] round 0 [BC(before)]  MSE=0.0000  |Q|=6  eval return = 17.878 ± 0.181  (data steps=3600)
+    [qrc] DAgger round 0: queried teacher 3600 steps, 1 CEs, aggregated 60 trajs / 3600 steps
+    [qrc] round 1 [CE1]  MSE=0.0000  |Q|=5  eval return = 17.878 ± 0.181  (data steps=7200)
+    [qrc] DAgger round 1: queried teacher 3600 steps, 0 CEs, aggregated 60 trajs / 3600 steps
+    [qrc] round 2 [CE2]  MSE=0.0000  |Q|=6  eval return = 17.878 ± 0.181  (data steps=10800)
+    [qrc] DAgger round 2: queried teacher 3600 steps, 0 CEs, aggregated 60 trajs / 3600 steps
+    [qrc] round 3 [CE3]  MSE=0.0000  |Q|=7  eval return = 17.878 ± 0.181  (data steps=14400)
+    [qrc] DAgger round 3: queried teacher 3600 steps, 0 CEs, aggregated 60 trajs / 3600 steps
+    [qrc] round 4 [CE4(after)]  MSE=0.0000  |Q|=7  eval return = 17.878 ± 0.181  (data steps=18000)
+  [qrc] Bh=4 (cap 3^4=81) recurrent-BC memory -> 7 reachable codes, |Q|=6, init=q13, 18000 steps (dagger_rounds=4, ce_only=False), action_map=linear
+LEARN_STATS iterations=5 status=qrc Q=6 time=75.6 queries=0 query_steps=18000 ce_steps=1
+QRC_DAGGER_TRACE r0(BC(before)):Q=6:ret=17.878±0.181 ; r1(CE1):Q=5:ret=17.878±0.181 ; r2(CE2):Q=6:ret=17.878±0.181 ; r3(CE3):Q=7:ret=17.878±0.181 ; r4(CE4(after)):Q=7:ret=17.878±0.181
+
+  Distilled (qrc) in 75.6s   |Q|=6
+  Student return : 18.810 ± 0.189
+PHAT eta_frac=0.25 p_hat=0.0000 n=500 step_rate=0.0000 mean_err=0.0000 steps=30000
+
+  STAGE 3 — pessimistic grid certificate (cw=0.005, threshold=0.0)
+  [HeavenHell] cells=400 modes=2 |Q|=6->5 (minimised) entries=10178 obs_slices=8 succ=box  built in 10.6s
+    iter    0  delta=0.996099
+    iter   50  delta=0.076645
+    iter  100  delta=0.005897
+    iter  135  delta=0.000979
+
+========================================================
+  HeavenHell — pessimistic grid certificate
+  cont-cells=400×modes=2  |Q|=6->5  cw=0.005
+  V_cert (q_init) = 18.7598   threshold 0.0  CERTIFIED ✓
+========================================================
+  cw=0.005  V_cert=18.7598  CERTIFIED ✓  (10.8s)
+VERIFY_INFO cw=0.005 q_raw=6 q_min=5 cells=400
+
+============================================================
+  SUMMARY — HeavenHell
+============================================================
+  Random  :    6.715 ± 3.97
+  Student :   18.810 ± 0.19   (|Q|=6, distiller=qrc)
+  Teacher :   18.810 ± 0.19
+  V_cert  :   18.760   CERTIFIED ✓
+RESULT,tmaze,qrc,3,6,18.810,0.189,6.715,3.974,18.810,0.189,18.7598,1,75.6,10.8,linear

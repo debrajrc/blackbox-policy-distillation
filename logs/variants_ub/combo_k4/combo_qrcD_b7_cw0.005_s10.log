@@ -1,0 +1,60 @@
+============================================================
+  BENCHMARK: ComboCorridor(k=4)   (γ=0.97, H=100)
+============================================================
+
+  Teacher return : 25.794 ± 2.064
+  Random  return : 7.643 ± 7.338   (floor)
+
+  STAGE 2 — QRC quantized recurrent controller (Bh=7, |Q|<=3^7, recurrent behavioural cloning)
+    [qrc] round 0 [BC(before)]  MSE=0.0033  |Q|=151  eval return = 15.330 ± 9.590  (data steps=6000)
+    [qrc] DAgger round 0: queried teacher 6000 steps, 2108 CEs, aggregated 60 trajs / 6000 steps
+venv/lib/python3.12/site-packages/sklearn/tree/_classes.py:297: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+    [qrc] round 1 [CE1]  MSE=0.0084  |Q|=232  eval return = 15.315 ± 8.117  (data steps=12000)
+    [qrc] DAgger round 1: queried teacher 6000 steps, 1707 CEs, aggregated 60 trajs / 6000 steps
+venv/lib/python3.12/site-packages/sklearn/tree/_classes.py:297: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+    [qrc] round 2 [CE2]  MSE=0.0089  |Q|=294  eval return = 14.178 ± 7.843  (data steps=18000)
+    [qrc] DAgger round 2: queried teacher 6000 steps, 3058 CEs, aggregated 60 trajs / 6000 steps
+    [qrc] round 3 [CE3]  MSE=0.0115  |Q|=320  eval return = 16.281 ± 7.480  (data steps=24000)
+    [qrc] DAgger round 3: queried teacher 6000 steps, 3610 CEs, aggregated 60 trajs / 6000 steps
+venv/lib/python3.12/site-packages/sklearn/tree/_classes.py:297: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+    [qrc] round 4 [CE4(after)]  MSE=0.0131  |Q|=330  eval return = 18.254 ± 7.569  (data steps=30000)
+venv/lib/python3.12/site-packages/sklearn/tree/_classes.py:297: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+  [qrc] Bh=7 (cap 3^7=2187) recurrent-BC memory -> 330 reachable codes, |Q|=330, init=q1089, 30000 steps (dagger_rounds=4, ce_only=False), action_map=linear
+LEARN_STATS iterations=5 status=qrc Q=330 time=128.0 queries=0 query_steps=30000 ce_steps=10483
+QRC_DAGGER_TRACE r0(BC(before)):Q=151:ret=15.330±9.590 ; r1(CE1):Q=232:ret=15.315±8.117 ; r2(CE2):Q=294:ret=14.178±7.843 ; r3(CE3):Q=320:ret=16.281±7.480 ; r4(CE4(after)):Q=330:ret=18.254±7.569
+
+  Distilled (qrc) in 128.0s   |Q|=330
+  Student return : 21.111 ± 7.323
+
+  STAGE 3 — pessimistic grid certificate (cw=0.005, threshold=0.0)
+  [minimize] skipped: 330 states x 2288426 threshold cells > 2e+07 (sound: minimisation does not change V_cert)
+  [ComboCorridor(k=4)] cells=400 modes=16 |Q|=330->330 (minimised) entries=51285170 obs_slices=8 succ=box  built in 18891.3s
+    iter    0  delta=0.999885
+    iter   50  delta=0.218009
+    iter  100  delta=0.047540
+    iter  150  delta=0.010367
+    iter  200  delta=0.002261
+    iter  227  delta=0.000993
+
+========================================================
+  ComboCorridor(k=4) — pessimistic grid certificate
+  cont-cells=400×modes=16  |Q|=330->330  cw=0.005
+  V_cert (q_init) = 16.2287   threshold 0.0  CERTIFIED ✓
+  V_ub: unavailable (spec hooks)
+========================================================
+  cw=0.005  V_cert=16.2287  CERTIFIED ✓  (20381.7s)
+VERIFY_INFO cw=0.005 q_raw=330 q_min=330 cells=400
+VERIFY_UB cw=0.005 v_cert=16.2287 v_ub=nan
+
+============================================================
+  SUMMARY — ComboCorridor(k=4)
+============================================================
+  Random  :    7.643 ± 7.34
+  Student :   21.111 ± 7.32   (|Q|=330, distiller=qrc)
+  Teacher :   25.794 ± 2.06
+  V_cert  :   16.229   CERTIFIED ✓
+RESULT,combo,qrc,3,330,25.794,2.064,7.643,7.338,21.111,7.323,16.2287,1,128.0,20381.7,linear

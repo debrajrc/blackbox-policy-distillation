@@ -1,0 +1,5 @@
+# distill-once-verify-many  grid=0.64  distilled_in=117.0s  |Q|=30
+  Student return : 18.772 ± 0.175
+VERIFY_INFO cw=0.64 q_raw=30 q_min=28 cells=4
+VERIFY_UB cw=0.64 v_cert=1.7920 v_ub=19.9956
+RESULT,tmaze,qbn,5,30,18.772,0.175,6.342,3.974,18.772,0.175,1.7920,1,117.0,12.9,linear,0.64

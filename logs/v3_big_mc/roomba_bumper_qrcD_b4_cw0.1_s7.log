@@ -1,0 +1,36 @@
+============================================================
+  BENCHMARK: Roomba2D-Bumper   (γ=0.95, H=60)
+============================================================
+
+  Teacher return : 4.829 ± 2.870
+REACH_MC who=teacher event=reach radius=native p=0.9800 n=200
+  Random  return : -6.242 ± 3.789   (floor)
+
+  STAGE 2 — QRC quantized recurrent controller (Bh=4, |Q|<=3^4, recurrent behavioural cloning)
+    [qrc] round 0 [BC(before)]  MSE=0.0963  |Q|=6  eval return = 2.056 ± 6.555  (data steps=593)
+    [qrc] DAgger round 0: queried teacher 763 steps, 314 CEs, aggregated 60 trajs / 763 steps
+    [qrc] round 1 [CE1]  MSE=0.1188  |Q|=8  eval return = 3.632 ± 2.971  (data steps=1356)
+    [qrc] DAgger round 1: queried teacher 648 steps, 177 CEs, aggregated 60 trajs / 648 steps
+    [qrc] round 2 [CE2]  MSE=0.1408  |Q|=9  eval return = 3.303 ± 3.093  (data steps=2004)
+    [qrc] DAgger round 2: queried teacher 591 steps, 197 CEs, aggregated 60 trajs / 591 steps
+    [qrc] round 3 [CE3]  MSE=0.1604  |Q|=12  eval return = 3.130 ± 3.432  (data steps=2595)
+    [qrc] DAgger round 3: queried teacher 689 steps, 297 CEs, aggregated 60 trajs / 689 steps
+    [qrc] round 4 [CE4(after)]  MSE=0.1747  |Q|=10  eval return = 2.947 ± 3.546  (data steps=3284)
+  [qrc] Bh=4 (cap 3^4=81) recurrent-BC memory -> 10 reachable codes, |Q|=8, init=q42, 3284 steps (dagger_rounds=4, ce_only=False), action_map=linear
+LEARN_STATS iterations=5 status=qrc Q=8 time=14.4 queries=0 query_steps=3284 ce_steps=985
+QRC_DAGGER_TRACE r0(BC(before)):Q=6:ret=2.056±6.555 ; r1(CE1):Q=8:ret=3.632±2.971 ; r2(CE2):Q=9:ret=3.303±3.093 ; r3(CE3):Q=12:ret=3.130±3.432 ; r4(CE4(after)):Q=10:ret=2.947±3.546
+
+  Distilled (qrc) in 14.4s   |Q|=8
+  Student return : 3.483 ± 2.769
+REACH_MC who=student event=reach radius=native p=0.9850 n=200
+
+  STAGE 3 — SKIPPED (--no-verify): reporting Student return only, v_cert=nan
+
+============================================================
+  SUMMARY — Roomba2D-Bumper
+============================================================
+  Random  :   -6.242 ± 3.79
+  Student :    3.483 ± 2.77   (|Q|=8, distiller=qrc)
+  Teacher :    4.829 ± 2.87
+  V_cert  :      nan   NOT ✗
+RESULT,roomba_bumper,qrc,3,8,4.829,2.870,-6.242,3.789,3.483,2.769,nan,0,14.4,0.0,linear

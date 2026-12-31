@@ -1,0 +1,87 @@
+============================================================
+  BENCHMARK: ComboCorridor(k=2)   (γ=0.97, H=100)
+============================================================
+
+  Teacher return : 22.095 ± 7.043
+  Random  return : 7.822 ± 7.531   (floor)
+
+  STAGE 2 — WHITE-BOX QBN (bits=4)
+qbn.py:138: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  running += float(loss) * len(xb)
+    [qbn] epoch    0  recon MSE = 0.6705
+    [qbn] epoch   80  recon MSE = 0.0444
+    [qbn] epoch  160  recon MSE = 0.0402
+    [qbn] epoch  240  recon MSE = 0.0385
+    [qbn] epoch  320  recon MSE = 0.0353
+    [qbn] epoch  399  recon MSE = 0.0324
+  [qbn] Bh=4 (cap 3^4=81) -> 63 reachable codes, |Q|=63, init=q74, 6000 steps, action_map=linear
+    [qbn] round 0  |Q|=63  validation return = 20.085 ± 7.221
+    [qbn] CE round 1: queried teacher 6000 steps (981 disagreements)
+    [qbn] epoch    0  recon MSE = 0.0358
+    [qbn] epoch   80  recon MSE = 0.0326
+    [qbn] epoch  160  recon MSE = 0.0330
+    [qbn] epoch  240  recon MSE = 0.0340
+    [qbn] epoch  320  recon MSE = 0.0361
+    [qbn] epoch  399  recon MSE = 0.0376
+  [qbn] Bh=4 (cap 3^4=81) -> 65 reachable codes, |Q|=65, init=q74, 12000 steps, action_map=linear
+    [qbn] round 1  |Q|=65  validation return = 19.906 ± 7.602
+    [qbn] CE round 2: queried teacher 6000 steps (809 disagreements)
+    [qbn] epoch    0  recon MSE = 0.0555
+    [qbn] epoch   80  recon MSE = 0.0425
+    [qbn] epoch  160  recon MSE = 0.0405
+    [qbn] epoch  240  recon MSE = 0.0469
+    [qbn] epoch  320  recon MSE = 0.0434
+    [qbn] epoch  399  recon MSE = 0.0430
+  [qbn] Bh=4 (cap 3^4=81) -> 70 reachable codes, |Q|=70, init=q74, 18000 steps, action_map=linear
+    [qbn] round 2  |Q|=70  validation return = 19.663 ± 7.351
+    [qbn] CE round 3: queried teacher 6000 steps (850 disagreements)
+    [qbn] epoch    0  recon MSE = 0.0411
+    [qbn] epoch   80  recon MSE = 0.0446
+    [qbn] epoch  160  recon MSE = 0.0448
+    [qbn] epoch  240  recon MSE = 0.0471
+    [qbn] epoch  320  recon MSE = 0.0421
+    [qbn] epoch  399  recon MSE = 0.0479
+  [qbn] Bh=4 (cap 3^4=81) -> 75 reachable codes, |Q|=75, init=q74, 24000 steps, action_map=linear
+    [qbn] round 3  |Q|=75  validation return = 20.319 ± 7.284
+    [qbn] CE round 4: queried teacher 6000 steps (586 disagreements)
+    [qbn] epoch    0  recon MSE = 0.0477
+    [qbn] epoch   80  recon MSE = 0.0542
+    [qbn] epoch  160  recon MSE = 0.0489
+    [qbn] epoch  240  recon MSE = 0.0474
+    [qbn] epoch  320  recon MSE = 0.0680
+    [qbn] epoch  399  recon MSE = 0.0469
+  [qbn] Bh=4 (cap 3^4=81) -> 63 reachable codes, |Q|=63, init=q74, 30000 steps, action_map=linear
+    [qbn] round 4  |Q|=63  validation return = 20.190 ± 7.573
+LEARN_STATS iterations=5 status=qbn Q=75 queries=0 query_steps=30000 ce_steps=3226
+QBN_DAGGER_TRACE r0:Q=63:ret=20.085±7.221 ; r1:Q=65:ret=19.906±7.602 ; r2:Q=70:ret=19.663±7.351 ; r3:Q=75:ret=20.319±7.284 ; r4:Q=63:ret=20.190±7.573
+
+  Distilled (qbn) in 160.7s   |Q|=75
+  Student return : 21.805 ± 7.359
+
+  STAGE 3 — pessimistic grid certificate (cw=0.005, threshold=0.0)
+  [minimize] skipped: 75 states x 3124014 threshold cells > 2e+07 (sound: minimisation does not change V_cert)
+  [ComboCorridor(k=2)] cells=400 modes=4 |Q|=75->75 (minimised) entries=7917946 obs_slices=8 succ=box  built in 4960.0s
+    iter    0  delta=0.999885
+    iter   50  delta=0.218009
+    iter  100  delta=0.047540
+    iter  150  delta=0.010359
+    iter  200  delta=0.002259
+    iter  227  delta=0.000993
+
+========================================================
+  ComboCorridor(k=2) — pessimistic grid certificate
+  cont-cells=400×modes=4  |Q|=75->75  cw=0.005
+  V_cert (q_init) = 19.6112   threshold 0.0  CERTIFIED ✓
+========================================================
+  cw=0.005  V_cert=19.6112  CERTIFIED ✓  (5215.9s)
+VERIFY_INFO cw=0.005 q_raw=75 q_min=75 cells=400
+
+============================================================
+  SUMMARY — ComboCorridor(k=2)
+============================================================
+  Random  :    7.822 ± 7.53
+  Student :   21.805 ± 7.36   (|Q|=75, distiller=qbn)
+  Teacher :   22.095 ± 7.04
+  V_cert  :   19.611   CERTIFIED ✓
+RESULT,combo,qbn,4,75,22.095,7.043,7.822,7.531,21.805,7.359,19.6112,1,160.7,5215.9,linear

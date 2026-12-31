@@ -1,0 +1,52 @@
+============================================================
+  BENCHMARK: ComboCorridor(k=4)   (γ=0.97, H=100)
+============================================================
+
+  Teacher return : 25.681 ± 2.099
+  Random  return : 7.637 ± 7.241   (floor)
+
+  STAGE 2 — QRC quantized recurrent controller (Bh=7, |Q|<=3^7, recurrent behavioural cloning)
+    [qrc] round 0 [BC(before)]  MSE=0.0036  |Q|=186  eval return = 15.547 ± 9.841  (data steps=6000)
+    [qrc] DAgger round 0: queried teacher 6000 steps, 1962 CEs, aggregated 60 trajs / 6000 steps
+    [qrc] round 1 [CE1]  MSE=0.0082  |Q|=225  eval return = 14.902 ± 8.688  (data steps=12000)
+    [qrc] DAgger round 1: queried teacher 6000 steps, 2200 CEs, aggregated 60 trajs / 6000 steps
+    [qrc] round 2 [CE2]  MSE=0.0100  |Q|=345  eval return = 15.437 ± 7.731  (data steps=18000)
+    [qrc] DAgger round 2: queried teacher 6000 steps, 2601 CEs, aggregated 60 trajs / 6000 steps
+venv/lib/python3.12/site-packages/sklearn/tree/_classes.py:297: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+    [qrc] round 3 [CE3]  MSE=0.0110  |Q|=492  eval return = 17.661 ± 6.871  (data steps=24000)
+    [qrc] DAgger round 3: queried teacher 6000 steps, 3294 CEs, aggregated 60 trajs / 6000 steps
+    [qrc] round 4 [CE4(after)]  MSE=0.0124  |Q|=324  eval return = 17.596 ± 7.519  (data steps=30000)
+  [qrc] Bh=7 (cap 3^7=2187) recurrent-BC memory -> 324 reachable codes, |Q|=492, init=q922, 30000 steps (dagger_rounds=4, ce_only=False), action_map=linear
+LEARN_STATS iterations=5 status=qrc Q=492 time=73.9 queries=0 query_steps=30000 ce_steps=10057
+QRC_DAGGER_TRACE r0(BC(before)):Q=186:ret=15.547±9.841 ; r1(CE1):Q=225:ret=14.902±8.688 ; r2(CE2):Q=345:ret=15.437±7.731 ; r3(CE3):Q=492:ret=17.661±6.871 ; r4(CE4(after)):Q=324:ret=17.596±7.519
+
+  Distilled (qrc) in 73.9s   |Q|=492
+  Student return : 19.156 ± 7.095
+
+  STAGE 3 — pessimistic grid certificate (cw=0.005, threshold=0.0)
+  [minimize] skipped: 492 states x 2106882 threshold cells > 2e+07 (sound: minimisation does not change V_cert)
+  [ComboCorridor(k=4)] cells=400 modes=16 |Q|=492->492 (minimised) entries=63701939 obs_slices=8 succ=box  built in 20005.7s
+    iter    0  delta=0.999885
+    iter   50  delta=0.218040
+    iter  100  delta=0.047547
+    iter  150  delta=0.010368
+    iter  200  delta=0.002261
+    iter  227  delta=0.000993
+
+========================================================
+  ComboCorridor(k=4) — pessimistic grid certificate
+  cont-cells=400×modes=16  |Q|=492->492  cw=0.005
+  V_cert (q_init) = 14.7636   threshold 0.0  CERTIFIED ✓
+========================================================
+  cw=0.005  V_cert=14.7636  CERTIFIED ✓  (21589.8s)
+VERIFY_INFO cw=0.005 q_raw=492 q_min=492 cells=400
+
+============================================================
+  SUMMARY — ComboCorridor(k=4)
+============================================================
+  Random  :    7.637 ± 7.24
+  Student :   19.156 ± 7.09   (|Q|=492, distiller=qrc)
+  Teacher :   25.681 ± 2.10
+  V_cert  :   14.764   CERTIFIED ✓
+RESULT,combo,qrc,3,492,25.681,2.099,7.637,7.241,19.156,7.095,14.7636,1,73.9,21589.8,linear

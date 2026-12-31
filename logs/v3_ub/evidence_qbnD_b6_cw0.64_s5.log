@@ -1,0 +1,5 @@
+# distill-once-verify-many  grid=0.64  distilled_in=76.9s  |Q|=210
+  Student return : 18.206 ± 1.428
+VERIFY_INFO cw=0.64 q_raw=210 q_min=210 cells=4
+VERIFY_UB cw=0.64 v_cert=0.3790 v_ub=19.9893
+RESULT,evidence,qbn,6,210,18.328,0.820,4.713,3.962,18.206,1.428,0.3790,1,76.9,28.9,linear,0.64

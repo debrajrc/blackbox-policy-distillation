@@ -1,0 +1,73 @@
+============================================================
+  BENCHMARK: Roomba2D-Bumper   (γ=0.95, H=60)
+============================================================
+
+  Teacher return : 4.829 ± 2.870
+REACH_MC who=teacher event=reach radius=native p=0.9800 n=200
+  Random  return : -6.177 ± 3.724   (floor)
+
+  STAGE 2 — WHITE-BOX QBN (bits=7)
+qbn.py:138: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  running += float(loss) * len(xb)
+    [qbn] epoch    0  recon MSE = 1.0061
+    [qbn] epoch   80  recon MSE = 0.0607
+    [qbn] epoch  160  recon MSE = 0.0425
+    [qbn] epoch  240  recon MSE = 0.0410
+    [qbn] epoch  320  recon MSE = 0.0290
+    [qbn] epoch  399  recon MSE = 0.0170
+  [qbn] Bh=7 (cap 3^7=2187) -> 31 reachable codes, |Q|=31, init=q78, 593 steps, action_map=linear
+    [qbn] round 0  |Q|=31  validation return = 3.358 ± 4.209
+    [qbn] CE round 1: queried teacher 711 steps (123 disagreements)
+    [qbn] epoch    0  recon MSE = 0.6083
+    [qbn] epoch   80  recon MSE = 0.0411
+    [qbn] epoch  160  recon MSE = 0.0309
+    [qbn] epoch  240  recon MSE = 0.0273
+    [qbn] epoch  320  recon MSE = 0.0215
+    [qbn] epoch  399  recon MSE = 0.0265
+  [qbn] Bh=7 (cap 3^7=2187) -> 61 reachable codes, |Q|=61, init=q78, 1304 steps, action_map=linear
+    [qbn] round 1  |Q|=61  validation return = 2.968 ± 5.166
+    [qbn] CE round 2: queried teacher 1267 steps (714 disagreements)
+    [qbn] epoch    0  recon MSE = 0.6374
+    [qbn] epoch   80  recon MSE = 0.0439
+    [qbn] epoch  160  recon MSE = 0.0388
+    [qbn] epoch  240  recon MSE = 0.0267
+    [qbn] epoch  320  recon MSE = 0.0218
+    [qbn] epoch  399  recon MSE = 0.0226
+  [qbn] Bh=7 (cap 3^7=2187) -> 83 reachable codes, |Q|=83, init=q78, 2571 steps, action_map=linear
+    [qbn] round 2  |Q|=83  validation return = 4.734 ± 3.500
+    [qbn] CE round 3: queried teacher 550 steps (7 disagreements)
+    [qbn] epoch    0  recon MSE = 0.0206
+    [qbn] epoch   80  recon MSE = 0.0216
+    [qbn] epoch  160  recon MSE = 0.0201
+    [qbn] epoch  240  recon MSE = 0.0207
+    [qbn] epoch  320  recon MSE = 0.0145
+    [qbn] epoch  399  recon MSE = 0.0133
+  [qbn] Bh=7 (cap 3^7=2187) -> 89 reachable codes, |Q|=89, init=q78, 3121 steps, action_map=linear
+    [qbn] round 3  |Q|=89  validation return = 4.867 ± 2.930
+    [qbn] CE round 4: queried teacher 660 steps (74 disagreements)
+    [qbn] epoch    0  recon MSE = 0.0122
+    [qbn] epoch   80  recon MSE = 0.0139
+    [qbn] epoch  160  recon MSE = 0.0124
+    [qbn] epoch  240  recon MSE = 0.0164
+    [qbn] epoch  320  recon MSE = 0.0149
+    [qbn] epoch  399  recon MSE = 0.0136
+  [qbn] Bh=7 (cap 3^7=2187) -> 95 reachable codes, |Q|=95, init=q321, 3781 steps, action_map=linear
+    [qbn] round 4  |Q|=95  validation return = 4.722 ± 3.525
+LEARN_STATS iterations=5 status=qbn Q=89 queries=0 query_steps=3781 ce_steps=918
+QBN_DAGGER_TRACE r0:Q=31:ret=3.358±4.209 ; r1:Q=61:ret=2.968±5.166 ; r2:Q=83:ret=4.734±3.500 ; r3:Q=89:ret=4.867±2.930 ; r4:Q=95:ret=4.722±3.525
+
+  Distilled (qbn) in 22.1s   |Q|=89
+  Student return : 4.673 ± 3.014
+REACH_MC who=student event=reach radius=native p=0.9700 n=200
+
+  STAGE 3 — SKIPPED (--no-verify): reporting Student return only, v_cert=nan
+
+============================================================
+  SUMMARY — Roomba2D-Bumper
+============================================================
+  Random  :   -6.177 ± 3.72
+  Student :    4.673 ± 3.01   (|Q|=89, distiller=qbn)
+  Teacher :    4.829 ± 2.87
+  V_cert  :      nan   NOT ✗
+RESULT,roomba_bumper,qbn,7,89,4.829,2.870,-6.177,3.724,4.673,3.014,nan,0,22.1,0.0,linear

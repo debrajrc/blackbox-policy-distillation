@@ -1,0 +1,5 @@
+# distill-once-verify-many  grid=0.005  distilled_in=1619.8s  |Q|=9  Student 9.344±8.250
+PHAT eta_frac=0.25 p_hat=1.0000 n=100 step_rate=0.4510 mean_err=0.2875 steps=4000
+VERIFY_INFO cw=0.005 q_raw=9 q_min=8 cells=400
+VERIFY_UB cw=0.005 v_cert=8.3746 v_ub=8.6755
+RESULT,evidence,statemachine,8,9,12.622,3.043,5.036,3.683,9.344,8.250,8.3746,1,1619.8,155.5,linear

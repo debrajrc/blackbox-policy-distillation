@@ -1,0 +1,7 @@
+# distill-once-verify-many  grid=0.005  distilled_in=103.6s  |Q|=3  Student 19.367±0.698
+PHAT eta_frac=0.25 p_hat=1.0000 n=100 step_rate=0.3750 mean_err=0.2120 steps=6000
+VERIFY_INFO cw=0.005 q_raw=3 q_min=3 cells=200
+VERIFY_UB cw=0.005 v_cert=18.1850 v_ub=19.6132
+REACH_INFO cw=0.005 p_reach=1.0000 p_safe=1.0000 radius=native (0.1s)
+REACH_UB cw=0.005 p_reach=1.0000 p_reach_ub=nan radius=native
+RESULT,thermostat,statemachine,2,3,19.322,0.327,11.383,6.550,19.367,0.698,18.1850,1,103.6,9.0,linear

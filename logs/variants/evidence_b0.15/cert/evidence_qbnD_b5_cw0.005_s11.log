@@ -1,0 +1,97 @@
+============================================================
+  BENCHMARK: EvidenceCorridor   (γ=0.95, H=40)
+============================================================
+
+  Teacher return : 17.754 ± 1.359
+  Random  return : 4.673 ± 3.825   (floor)
+
+  STAGE 2 — WHITE-BOX QBN (bits=5)
+qbn.py:138: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  running += float(loss) * len(xb)
+    [qbn] epoch    0  recon MSE = 0.8720
+    [qbn] epoch   80  recon MSE = 0.0431
+    [qbn] epoch  160  recon MSE = 0.0346
+    [qbn] epoch  240  recon MSE = 0.0319
+    [qbn] epoch  320  recon MSE = 0.0297
+    [qbn] epoch  399  recon MSE = 0.0275
+  [qbn] Bh=5 (cap 3^5=243) -> 124 reachable codes, |Q|=124, init=q186, 2400 steps, action_map=linear
+    [qbn] round 0  |Q|=124  validation return = 13.831 ± 4.324
+    [qbn] CE round 1: queried teacher 2400 steps (192 disagreements)
+    [qbn] epoch    0  recon MSE = 0.0389
+    [qbn] epoch   80  recon MSE = 0.0315
+    [qbn] epoch  160  recon MSE = 0.0302
+    [qbn] epoch  240  recon MSE = 0.0294
+    [qbn] epoch  320  recon MSE = 0.0295
+    [qbn] epoch  399  recon MSE = 0.0290
+venv/lib/python3.12/site-packages/sklearn/tree/_classes.py:297: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+venv/lib/python3.12/site-packages/sklearn/tree/_classes.py:297: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+venv/lib/python3.12/site-packages/sklearn/tree/_classes.py:297: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+  [qbn] Bh=5 (cap 3^5=243) -> 126 reachable codes, |Q|=126, init=q186, 4800 steps, action_map=linear
+    [qbn] round 1  |Q|=126  validation return = 13.936 ± 3.736
+    [qbn] CE round 2: queried teacher 2400 steps (233 disagreements)
+    [qbn] epoch    0  recon MSE = 0.0331
+    [qbn] epoch   80  recon MSE = 0.0327
+    [qbn] epoch  160  recon MSE = 0.0332
+    [qbn] epoch  240  recon MSE = 0.0337
+    [qbn] epoch  320  recon MSE = 0.0337
+    [qbn] epoch  399  recon MSE = 0.0335
+  [qbn] Bh=5 (cap 3^5=243) -> 147 reachable codes, |Q|=147, init=q186, 7200 steps, action_map=linear
+    [qbn] round 2  |Q|=147  validation return = 14.411 ± 3.110
+    [qbn] CE round 3: queried teacher 2400 steps (97 disagreements)
+    [qbn] epoch    0  recon MSE = 0.0329
+    [qbn] epoch   80  recon MSE = 0.0322
+    [qbn] epoch  160  recon MSE = 0.0326
+    [qbn] epoch  240  recon MSE = 0.0329
+    [qbn] epoch  320  recon MSE = 0.0329
+    [qbn] epoch  399  recon MSE = 0.0323
+  [qbn] Bh=5 (cap 3^5=243) -> 138 reachable codes, |Q|=138, init=q186, 9600 steps, action_map=linear
+    [qbn] round 3  |Q|=138  validation return = 14.057 ± 3.893
+    [qbn] CE round 4: queried teacher 2400 steps (103 disagreements)
+    [qbn] epoch    0  recon MSE = 0.0309
+    [qbn] epoch   80  recon MSE = 0.0317
+    [qbn] epoch  160  recon MSE = 0.0313
+    [qbn] epoch  240  recon MSE = 0.0312
+    [qbn] epoch  320  recon MSE = 0.0313
+    [qbn] epoch  399  recon MSE = 0.0305
+venv/lib/python3.12/site-packages/sklearn/tree/_classes.py:297: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+venv/lib/python3.12/site-packages/sklearn/tree/_classes.py:297: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+venv/lib/python3.12/site-packages/sklearn/tree/_classes.py:297: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+  [qbn] Bh=5 (cap 3^5=243) -> 162 reachable codes, |Q|=162, init=q186, 12000 steps, action_map=linear
+    [qbn] round 4  |Q|=162  validation return = 13.930 ± 3.887
+LEARN_STATS iterations=5 status=qbn Q=147 queries=0 query_steps=12000 ce_steps=625
+QBN_DAGGER_TRACE r0:Q=124:ret=13.831±4.324 ; r1:Q=126:ret=13.936±3.736 ; r2:Q=147:ret=14.411±3.110 ; r3:Q=138:ret=14.057±3.893 ; r4:Q=162:ret=13.930±3.887
+
+  Distilled (qbn) in 65.3s   |Q|=147
+  Student return : 17.142 ± 2.587
+
+  STAGE 3 — pessimistic grid certificate (cw=0.005, threshold=0.0)
+  [minimize] skipped: 147 states x 1944625 threshold cells > 2e+07 (sound: minimisation does not change V_cert)
+  [EvidenceCorridor] cells=400 modes=2 |Q|=147->147 (minimised) entries=2079319 obs_slices=8 succ=box  built in 1119.3s
+    iter    0  delta=0.999615
+    iter   50  delta=0.076915
+    iter  100  delta=0.005918
+    iter  135  delta=0.000983
+
+========================================================
+  EvidenceCorridor — pessimistic grid certificate
+  cont-cells=400×modes=2  |Q|=147->147  cw=0.005
+  V_cert (q_init) = 16.7949   threshold 0.0  CERTIFIED ✓
+========================================================
+  cw=0.005  V_cert=16.7949  CERTIFIED ✓  (1135.8s)
+VERIFY_INFO cw=0.005 q_raw=147 q_min=147 cells=400
+
+============================================================
+  SUMMARY — EvidenceCorridor
+============================================================
+  Random  :    4.673 ± 3.83
+  Student :   17.142 ± 2.59   (|Q|=147, distiller=qbn)
+  Teacher :   17.754 ± 1.36
+  V_cert  :   16.795   CERTIFIED ✓
+RESULT,evidence,qbn,5,147,17.754,1.359,4.673,3.825,17.142,2.587,16.7949,1,65.3,1135.8,linear

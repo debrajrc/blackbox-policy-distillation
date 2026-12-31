@@ -1,0 +1,5 @@
+# distill-once-verify-many  grid=0.64  distilled_in=139.8s  |Q|=30  Student 17.401±0.325
+PHAT eta_frac=0.25 p_hat=1.0000 n=100 step_rate=0.3245 mean_err=0.1967 steps=6000
+VERIFY_INFO cw=0.64 q_raw=30 q_min=30 cells=4
+VERIFY_UB cw=0.64 v_cert=0.8039 v_ub=19.9945
+RESULT,tmaze,qrc,0.1,30,17.043,0.446,6.288,3.577,17.401,0.325,0.8039,1,139.8,20.9,linear

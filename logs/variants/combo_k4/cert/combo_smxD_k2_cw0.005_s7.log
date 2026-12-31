@@ -1,0 +1,81 @@
+============================================================
+  BENCHMARK: ComboCorridor(k=4)   (γ=0.97, H=100)
+============================================================
+
+  Teacher return : 25.665 ± 2.127
+  Random  return : 7.438 ± 6.987   (floor)
+
+  STAGE 2 — BLACK-BOX STATE-MACHINE SYNTHESIS (Inala et al. 2020 student, K=2 modes, affine grammar, max 64 tests/switch)
+  [statemachine] grammar=affine  max_tests=64  K=2 (used 2)  segments=433 over 60 episodes  beta=0.0100  loglik=90.0
+    m_s: -> m0 by default
+    m0: a=[[-0.138, 0.107]]@o+[0.012]
+       -> m1 if (o[1]<=-1.057 ? (o[0]>=0.826 ? (o[1]>=0.986 ? Switch : Stay) : Stay) : Stay)
+    m1: a=[[-0.387, -0.318]]@o+[0.054]
+       -> m0 if (o[0]<=-0.895 ? (o[1]<=-1.057 ? Switch : Stay) : Stay)
+    [statemachine] round 0  |Q|=3  validation return = 10.572 ± 10.347
+    [statemachine] CE round 1: queried teacher 6000 steps (5534 disagreements)
+  [statemachine] grammar=affine  max_tests=64  K=2 (used 2)  segments=818 over 120 episodes  beta=0.0100  loglik=2935.5
+    m_s: -> m1 by default
+       -> m0 if (o[1]<=-0.734 ? Switch : Stay)
+    m0: a=[[-0.055, 0.091]]@o+[-0.03]
+    m1: a=[[-0.003, 0.001]]@o+[0.199]
+       -> m0 if (o[1]<=-1.056 ? (o[0]>=0.614 ? Switch : Stay) : Stay)
+    [statemachine] round 1  |Q|=3  validation return = 4.764 ± 5.054
+    [statemachine] CE round 2: queried teacher 6000 steps (5674 disagreements)
+  [statemachine] grammar=affine  max_tests=64  K=2 (used 2)  segments=957 over 180 episodes  beta=0.0100  loglik=9938.2
+    m_s: -> m0 by default
+       -> m1 if (o[1]>=0.098 ? Switch : Stay)
+    m0: a=[[-0.253, -0.042]]@o+[0.053]
+       -> m1 if (o[0]<=-0.314 ? (o[1]<=-1.077 ? Switch : Stay) : (o[1]>=0.506 ? (o[0]<=0.021 ? Switch : Stay) : Stay))
+    m1: a=[[-0.025, 0.115]]@o+[0.009]
+       -> m0 if (o[0]>=1.002 ? (o[1]<=-0.528 ? (o[1]>=-0.632 ? Switch : Stay) : (o[1]>=1.127 ? Switch : Stay)) : Stay)
+    [statemachine] round 2  |Q|=3  validation return = 7.608 ± 7.186
+    [statemachine] CE round 3: queried teacher 6000 steps (5496 disagreements)
+  [statemachine] grammar=affine  max_tests=64  K=2 (used 2)  segments=1341 over 240 episodes  beta=0.0100  loglik=14338.0
+    m_s: -> m1 by default
+       -> m0 if (o[1]>=0.109 ? Switch : Stay)
+    m0: a=[[-0.036, 0.113]]@o+[-0.005]
+       -> m1 if (o[0]>=1.035 ? (o[1]<=-1.032 ? (o[1]>=0.964 ? Switch : Stay) : Stay) : Stay)
+    m1: a=[[-0.256, -0.046]]@o+[0.054]
+       -> m0 if (o[1]<=-1.077 ? (o[0]<=-0.326 ? Switch : Stay) : (o[1]>=0.727 ? (o[0]<=-0.008 ? (o[0]>=-0.246 ? Switch : Stay) : Stay) : Stay))
+    [statemachine] round 3  |Q|=3  validation return = 7.978 ± 7.177
+    [statemachine] CE round 4: queried teacher 6000 steps (5582 disagreements)
+  [statemachine] grammar=affine  max_tests=64  K=2 (used 2)  segments=1653 over 300 episodes  beta=0.0100  loglik=13782.4
+    m_s: -> m1 by default
+       -> m0 if (o[1]>=0.316 ? Switch : Stay)
+    m0: a=[[-0.036, 0.097]]@o+[-0.037]
+       -> m1 if (o[0]>=1.024 ? (o[1]<=-1.023 ? (o[1]>=0.708 ? Switch : Stay) : Stay) : Stay)
+    m1: a=[[-0.286, 0.041]]@o+[0.094]
+       -> m0 if (o[0]<=0.006 ? (o[1]>=0.977 ? (o[0]>=-0.318 ? Switch : Stay) : (o[1]<=-0.961 ? (o[0]<=-0.609 ? Switch : Stay) : Stay)) : (o[1]<=-0.660 ? (o[0]<=0.338 ? (o[1]>=-0.660 ? Switch : Stay) : Stay) : Stay))
+    [statemachine] round 4  |Q|=3  validation return = 11.142 ± 9.604
+LEARN_STATS iterations=5 status=statemachine Q=3 time=661.0 queries=0 query_steps=30000 ce_steps=22286
+PSM_DAGGER_TRACE r0:Q=3:ret=10.572±10.347 ; r1:Q=3:ret=4.764±5.054 ; r2:Q=3:ret=7.608±7.186 ; r3:Q=3:ret=7.978±7.177 ; r4:Q=3:ret=11.142±9.604
+
+  Distilled (statemachine) in 661.0s   |Q|=3
+  Student return : 11.194 ± 10.415
+
+  STAGE 3 — pessimistic grid certificate (cw=0.005, threshold=0.0)
+  [ComboCorridor(k=4)] cells=400 modes=16 |Q|=3->3 (minimised) entries=2021584 obs_slices=8 succ=box  built in 287.5s
+    iter    0  delta=0.999742
+    iter   50  delta=0.204952
+    iter  100  delta=0.044693
+    iter  150  delta=0.009746
+    iter  200  delta=0.002125
+    iter  225  delta=0.000992
+
+========================================================
+  ComboCorridor(k=4) — pessimistic grid certificate
+  cont-cells=400×modes=16  |Q|=3->3  cw=0.005
+  V_cert (q_init) = 9.1592   threshold 0.0  CERTIFIED ✓
+========================================================
+  cw=0.005  V_cert=9.1592  CERTIFIED ✓  (336.0s)
+VERIFY_INFO cw=0.005 q_raw=3 q_min=3 cells=400
+
+============================================================
+  SUMMARY — ComboCorridor(k=4)
+============================================================
+  Random  :    7.438 ± 6.99
+  Student :   11.194 ± 10.41   (|Q|=3, distiller=statemachine)
+  Teacher :   25.665 ± 2.13
+  V_cert  :    9.159   CERTIFIED ✓
+RESULT,combo,statemachine,2,3,25.665,2.127,7.438,6.987,11.194,10.415,9.1592,1,661.0,336.0,linear

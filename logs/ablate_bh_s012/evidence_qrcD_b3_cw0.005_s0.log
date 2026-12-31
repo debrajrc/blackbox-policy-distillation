@@ -1,0 +1,48 @@
+============================================================
+  BENCHMARK: EvidenceCorridor   (γ=0.95, H=40)
+============================================================
+
+  Teacher return : 18.313 ± 0.569
+  Random  return : 5.126 ± 3.668   (floor)
+
+  STAGE 2 — QRC quantized recurrent controller (Bh=3, |Q|<=3^3, recurrent behavioural cloning)
+    [qrc] round 0 [BC(before)]  MSE=0.0003  |Q|=9  eval return = 15.587 ± 0.829  (data steps=2400)
+    [qrc] DAgger round 0: queried teacher 2400 steps, 42 CEs, aggregated 60 trajs / 2400 steps
+    [qrc] round 1 [CE1]  MSE=0.0002  |Q|=9  eval return = 15.572 ± 0.962  (data steps=4800)
+    [qrc] DAgger round 1: queried teacher 2400 steps, 20 CEs, aggregated 60 trajs / 2400 steps
+    [qrc] round 2 [CE2]  MSE=0.0001  |Q|=11  eval return = 15.581 ± 1.139  (data steps=7200)
+    [qrc] DAgger round 2: queried teacher 2400 steps, 13 CEs, aggregated 60 trajs / 2400 steps
+    [qrc] round 3 [CE3]  MSE=0.0001  |Q|=10  eval return = 15.635 ± 0.852  (data steps=9600)
+    [qrc] DAgger round 3: queried teacher 2400 steps, 8 CEs, aggregated 60 trajs / 2400 steps
+    [qrc] round 4 [CE4(after)]  MSE=0.0001  |Q|=10  eval return = 15.669 ± 0.758  (data steps=12000)
+  [qrc] Bh=3 (cap 3^3=27) recurrent-BC memory -> 10 reachable codes, |Q|=10, init=q16, 12000 steps (dagger_rounds=4, ce_only=False), action_map=linear
+LEARN_STATS iterations=5 status=qrc Q=10 time=56.7 queries=0 query_steps=12000 ce_steps=83
+QRC_DAGGER_TRACE r0(BC(before)):Q=9:ret=15.587±0.829 ; r1(CE1):Q=9:ret=15.572±0.962 ; r2(CE2):Q=11:ret=15.581±1.139 ; r3(CE3):Q=10:ret=15.635±0.852 ; r4(CE4(after)):Q=10:ret=15.669±0.758
+
+  Distilled (qrc) in 56.7s   |Q|=10
+  Student return : 18.248 ± 0.693
+PHAT eta_frac=0.25 p_hat=0.0680 n=500 step_rate=0.0022 mean_err=0.0023 steps=20000
+
+  STAGE 3 — pessimistic grid certificate (cw=0.005, threshold=0.0)
+  [EvidenceCorridor] cells=400 modes=2 |Q|=10->10 (minimised) entries=85483 obs_slices=8 succ=box  built in 67.3s
+    iter    0  delta=0.999615
+    iter   50  delta=0.076914
+    iter  100  delta=0.005918
+    iter  135  delta=0.000983
+
+========================================================
+  EvidenceCorridor — pessimistic grid certificate
+  cont-cells=400×modes=2  |Q|=10->10  cw=0.005
+  V_cert (q_init) = 18.2058   threshold 0.0  CERTIFIED ✓
+========================================================
+  cw=0.005  V_cert=18.2058  CERTIFIED ✓  (68.6s)
+VERIFY_INFO cw=0.005 q_raw=10 q_min=10 cells=400
+
+============================================================
+  SUMMARY — EvidenceCorridor
+============================================================
+  Random  :    5.126 ± 3.67
+  Student :   18.248 ± 0.69   (|Q|=10, distiller=qrc)
+  Teacher :   18.313 ± 0.57
+  V_cert  :   18.206   CERTIFIED ✓
+RESULT,evidence,qrc,3,10,18.313,0.569,5.126,3.668,18.248,0.693,18.2058,1,56.7,68.6,linear

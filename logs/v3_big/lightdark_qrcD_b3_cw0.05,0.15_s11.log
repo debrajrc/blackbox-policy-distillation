@@ -1,0 +1,52 @@
+============================================================
+  BENCHMARK: LightDark   (γ=0.95, H=40)
+============================================================
+
+  Teacher return : 24.834 ± 5.213
+  Random  return : 3.528 ± 6.765   (floor)
+
+  STAGE 2 — QRC quantized recurrent controller (Bh=3, |Q|<=3^3, recurrent behavioural cloning)
+    [qrc] round 0 [BC(before)]  MSE=0.0845  |Q|=19  eval return = 23.534 ± 6.630  (data steps=444)
+    [qrc] DAgger round 0: queried teacher 356 steps, 162 CEs, aggregated 60 trajs / 356 steps
+    [qrc] round 1 [CE1]  MSE=0.0626  |Q|=23  eval return = 22.726 ± 7.659  (data steps=800)
+    [qrc] DAgger round 1: queried teacher 467 steps, 205 CEs, aggregated 60 trajs / 467 steps
+    [qrc] round 2 [CE2]  MSE=0.0694  |Q|=25  eval return = 23.132 ± 6.725  (data steps=1267)
+    [qrc] DAgger round 2: queried teacher 446 steps, 205 CEs, aggregated 60 trajs / 446 steps
+    [qrc] round 3 [CE3]  MSE=0.0683  |Q|=26  eval return = 22.903 ± 6.885  (data steps=1713)
+    [qrc] DAgger round 3: queried teacher 555 steps, 264 CEs, aggregated 60 trajs / 555 steps
+    [qrc] round 4 [CE4(after)]  MSE=0.0738  |Q|=27  eval return = 23.230 ± 6.783  (data steps=2268)
+  [qrc] Bh=3 (cap 3^3=27) recurrent-BC memory -> 27 reachable codes, |Q|=19, init=q26, 2268 steps (dagger_rounds=4, ce_only=False), action_map=linear
+LEARN_STATS iterations=5 status=qrc Q=19 time=21.2 queries=0 query_steps=2268 ce_steps=836
+QRC_DAGGER_TRACE r0(BC(before)):Q=19:ret=23.534±6.630 ; r1(CE1):Q=23:ret=22.726±7.659 ; r2(CE2):Q=25:ret=23.132±6.725 ; r3(CE3):Q=26:ret=22.903±6.885 ; r4(CE4(after)):Q=27:ret=23.230±6.783
+
+  Distilled (qrc) in 21.2s   |Q|=19
+  Student return : 23.359 ± 6.811
+PHAT eta_frac=0.25 p_hat=0.6300 n=100 step_rate=0.4189 mean_err=0.2523 steps=623
+
+  STAGE 3 — pessimistic grid certificate (cw=[0.05, 0.15], threshold=0.0)
+  [LightDark] cells=6400 modes=1 |Q|=19->19 (minimised) entries=8362682 obs_slices=8 succ=box  built in 4053.8s
+    iter    0  delta=30.000000
+    iter   50  delta=0.004259
+    iter   78  delta=0.000996
+
+========================================================
+  LightDark — pessimistic grid certificate
+  cont-cells=6400×modes=1  |Q|=19->19  cw=[0.05, 0.15]
+  V_cert (q_init) = 3.7414   threshold 0.0  CERTIFIED ✓
+========================================================
+  cw=[0.05, 0.15]  V_cert=3.7414  CERTIFIED ✓  (4177.0s)
+VERIFY_INFO cw=[0.05, 0.15] q_raw=19 q_min=19 cells=6400
+REACH_INFO cw=[0.05, 0.15] p_reach=0.2457 p_safe=1.0000 radius=0.5 (932.5s)
+REACH_INFO cw=[0.05, 0.15] p_reach=0.9999 p_safe=1.0000 radius=1.0 (1397.5s)
+REACH_INFO cw=[0.05, 0.15] p_reach=1.0000 p_safe=1.0000 radius=1.5 (1793.2s)
+REACH_INFO cw=[0.05, 0.15] p_reach=1.0000 p_safe=1.0000 radius=2.0 (2181.5s)
+REACH_INFO cw=[0.05, 0.15] p_reach=1.0000 p_safe=1.0000 radius=3.0 (2559.1s)
+
+============================================================
+  SUMMARY — LightDark
+============================================================
+  Random  :    3.528 ± 6.77
+  Student :   23.359 ± 6.81   (|Q|=19, distiller=qrc)
+  Teacher :   24.834 ± 5.21
+  V_cert  :    3.741   CERTIFIED ✓
+RESULT,lightdark,qrc,3,19,24.834,5.213,3.528,6.765,23.359,6.811,3.7414,1,21.2,4177.0,linear

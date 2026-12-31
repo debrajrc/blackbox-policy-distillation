@@ -1,0 +1,5 @@
+# distill-once-verify-many  grid=0.01  distilled_in=48.7s  |Q|=26
+  Student return : 19.758 ± 0.106
+VERIFY_INFO cw=0.01 q_raw=26 q_min=26 cells=100
+VERIFY_UB cw=0.01 v_cert=19.1452 v_ub=19.9506
+RESULT,thermostat,qrc,3,26,19.715,0.091,11.871,6.519,19.758,0.106,19.1452,1,48.7,14.4,linear,0.01

@@ -1,0 +1,48 @@
+============================================================
+  BENCHMARK: Roomba2D-Bumper   (γ=0.95, H=60)
+============================================================
+
+  Teacher return : 4.544 ± 3.839
+  Random  return : -6.798 ± 4.185   (floor)
+
+  STAGE 2 — QRC quantized recurrent controller (Bh=4, |Q|<=3^4, recurrent behavioural cloning)
+    [qrc] round 0 [BC(before)]  MSE=0.0957  |Q|=6  eval return = 4.203 ± 2.757  (data steps=589)
+    [qrc] DAgger round 0: queried teacher 693 steps, 253 CEs, aggregated 60 trajs / 693 steps
+    [qrc] round 1 [CE1]  MSE=0.1422  |Q|=6  eval return = 3.625 ± 3.148  (data steps=1282)
+    [qrc] DAgger round 1: queried teacher 643 steps, 206 CEs, aggregated 60 trajs / 643 steps
+    [qrc] round 2 [CE2]  MSE=0.1626  |Q|=9  eval return = 3.967 ± 3.115  (data steps=1925)
+    [qrc] DAgger round 2: queried teacher 684 steps, 390 CEs, aggregated 60 trajs / 684 steps
+    [qrc] round 3 [CE3]  MSE=0.1351  |Q|=13  eval return = 4.945 ± 2.672  (data steps=2609)
+    [qrc] DAgger round 3: queried teacher 694 steps, 305 CEs, aggregated 60 trajs / 694 steps
+    [qrc] round 4 [CE4(after)]  MSE=0.1657  |Q|=11  eval return = 3.315 ± 3.649  (data steps=3303)
+  [qrc] Bh=4 (cap 3^4=81) recurrent-BC memory -> 11 reachable codes, |Q|=13, init=q68, 3303 steps (dagger_rounds=4, ce_only=False), action_map=linear
+LEARN_STATS iterations=5 status=qrc Q=13 time=16.7 queries=0 query_steps=3303 ce_steps=1154
+QRC_DAGGER_TRACE r0(BC(before)):Q=6:ret=4.203±2.757 ; r1(CE1):Q=6:ret=3.625±3.148 ; r2(CE2):Q=9:ret=3.967±3.115 ; r3(CE3):Q=13:ret=4.945±2.672 ; r4(CE4(after)):Q=11:ret=3.315±3.649
+
+  Distilled (qrc) in 16.7s   |Q|=13
+  Student return : 4.495 ± 3.541
+PHAT eta_frac=0.25 p_hat=0.7800 n=100 step_rate=0.1956 mean_err=0.1096 steps=992
+
+  STAGE 3 — pessimistic grid certificate (cw=0.05, threshold=0.0)
+  [Roomba2D-Bumper] cells=24000 modes=1 |Q|=13->13 (minimised) entries=319080 obs_slices=8 succ=box  built in 71.2s
+    iter    0  delta=210.000000
+    iter   50  delta=16.158445
+    iter   56  delta=0.000000
+
+========================================================
+  Roomba2D-Bumper — pessimistic grid certificate
+  cont-cells=24000×modes=1  |Q|=13->13  cw=0.05
+  V_cert (q_init) = 2.3778   threshold 0.0  CERTIFIED ✓
+========================================================
+  cw=0.05  V_cert=2.3778  CERTIFIED ✓  (73.5s)
+VERIFY_INFO cw=0.05 q_raw=13 q_min=13 cells=24000
+REACH_INFO cw=0.05 p_reach=0.9587 p_safe=0.9587 radius=native (2.6s)
+
+============================================================
+  SUMMARY — Roomba2D-Bumper
+============================================================
+  Random  :   -6.798 ± 4.19
+  Student :    4.495 ± 3.54   (|Q|=13, distiller=qrc)
+  Teacher :    4.544 ± 3.84
+  V_cert  :    2.378   CERTIFIED ✓
+RESULT,roomba_bumper,qrc,3,13,4.544,3.839,-6.798,4.185,4.495,3.541,2.3778,1,16.7,73.5,linear

@@ -1,0 +1,57 @@
+============================================================
+  BENCHMARK: EvidenceCorridor   (γ=0.95, H=40)
+============================================================
+
+  Teacher return : 15.347 ± 5.100
+  Random  return : 4.981 ± 3.892   (floor)
+
+  STAGE 2 — QRC quantized recurrent controller (Bh=7, |Q|<=3^7, recurrent behavioural cloning)
+    [qrc] round 0 [BC(before)]  MSE=0.0016  |Q|=109  eval return = 11.187 ± 6.356  (data steps=2400)
+    [qrc] DAgger round 0: queried teacher 2400 steps, 239 CEs, aggregated 60 trajs / 2400 steps
+venv/lib/python3.12/site-packages/sklearn/tree/_classes.py:297: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+venv/lib/python3.12/site-packages/sklearn/tree/_classes.py:297: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+    [qrc] round 1 [CE1]  MSE=0.0019  |Q|=89  eval return = 12.155 ± 5.235  (data steps=4800)
+    [qrc] DAgger round 1: queried teacher 2400 steps, 161 CEs, aggregated 60 trajs / 2400 steps
+    [qrc] round 2 [CE2]  MSE=0.0014  |Q|=79  eval return = 12.175 ± 5.442  (data steps=7200)
+    [qrc] DAgger round 2: queried teacher 2400 steps, 112 CEs, aggregated 60 trajs / 2400 steps
+    [qrc] round 3 [CE3]  MSE=0.0015  |Q|=97  eval return = 12.372 ± 5.131  (data steps=9600)
+    [qrc] DAgger round 3: queried teacher 2400 steps, 105 CEs, aggregated 60 trajs / 2400 steps
+venv/lib/python3.12/site-packages/sklearn/tree/_classes.py:297: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+    [qrc] round 4 [CE4(after)]  MSE=0.0014  |Q|=96  eval return = 12.350 ± 5.115  (data steps=12000)
+venv/lib/python3.12/site-packages/sklearn/tree/_classes.py:297: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+  [qrc] Bh=7 (cap 3^7=2187) recurrent-BC memory -> 96 reachable codes, |Q|=97, init=q376, 12000 steps (dagger_rounds=4, ce_only=False), action_map=linear
+LEARN_STATS iterations=5 status=qrc Q=97 time=47.6 queries=0 query_steps=12000 ce_steps=617
+QRC_DAGGER_TRACE r0(BC(before)):Q=109:ret=11.187±6.356 ; r1(CE1):Q=89:ret=12.155±5.235 ; r2(CE2):Q=79:ret=12.175±5.442 ; r3(CE3):Q=97:ret=12.372±5.131 ; r4(CE4(after)):Q=96:ret=12.350±5.115
+
+  Distilled (qrc) in 47.6s   |Q|=97
+  Student return : 14.563 ± 5.607
+
+  STAGE 3 — pessimistic grid certificate (cw=0.005, threshold=0.0)
+  [EvidenceCorridor] cells=400 modes=2 |Q|=97->89 (minimised) entries=1405732 obs_slices=8 succ=box  built in 845.7s
+    iter    0  delta=0.999615
+    iter   50  delta=0.076744
+    iter  100  delta=0.005904
+    iter  135  delta=0.000981
+
+========================================================
+  EvidenceCorridor — pessimistic grid certificate
+  cont-cells=400×modes=2  |Q|=97->89  cw=0.005
+  V_cert (q_init) = 14.8520   threshold 0.0  CERTIFIED ✓
+  V_ub   (q_init) = 15.2121
+========================================================
+  cw=0.005  V_cert=14.8520  CERTIFIED ✓  (877.1s)
+VERIFY_INFO cw=0.005 q_raw=97 q_min=89 cells=400
+VERIFY_UB cw=0.005 v_cert=14.8520 v_ub=15.2121
+
+============================================================
+  SUMMARY — EvidenceCorridor
+============================================================
+  Random  :    4.981 ± 3.89
+  Student :   14.563 ± 5.61   (|Q|=97, distiller=qrc)
+  Teacher :   15.347 ± 5.10
+  V_cert  :   14.852   CERTIFIED ✓
+RESULT,evidence,qrc,3,97,15.347,5.100,4.981,3.892,14.563,5.607,14.8520,1,47.6,877.1,linear

@@ -1,0 +1,10 @@
+# distill-once-verify-many  grid=0.05  distilled_in=38.3s  |Q|=89
+  Student return : 4.776 ± 3.179
+PHAT eta_frac=0.25 p_hat=0.0220 n=500 step_rate=0.0023 mean_err=0.0067 steps=4865
+REACH_MC who=teacher event=reach radius=native p=0.9750 n=200
+REACH_MC who=student event=reach radius=native p=0.9650 n=200
+VERIFY_INFO cw=0.05 q_raw=89 q_min=39 cells=24000
+VERIFY_UB cw=0.05 v_cert=0.7741 v_ub=5.3234
+REACH_INFO cw=0.05 p_reach=0.8342 p_safe=0.8342 radius=native (43.6s)
+REACH_UB cw=0.05 p_reach=0.8342 p_reach_ub=0.9700 radius=native
+RESULT,roomba_bumper,qbn,7,89,4.860,3.088,-6.553,4.109,4.776,3.179,0.7741,1,38.3,734.1,linear,0.05

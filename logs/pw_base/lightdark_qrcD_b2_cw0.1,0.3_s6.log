@@ -1,0 +1,23 @@
+# distill-once-verify-many  grid=0.1,0.3  distilled_in=72.0s  |Q|=6  Student 13.769±8.780
+PHAT eta_frac=0.25 p_hat=1.0000 n=100 step_rate=0.7656 mean_err=0.4006 steps=1045
+REACH_MC who=teacher event=reach radius=0.5 p=1.0000 n=100
+REACH_MC who=teacher event=reach radius=1 p=1.0000 n=100
+REACH_MC who=teacher event=reach radius=1.5 p=1.0000 n=100
+REACH_MC who=teacher event=reach radius=2 p=1.0000 n=100
+REACH_MC who=teacher event=reach radius=3 p=1.0000 n=100
+REACH_MC who=student event=reach radius=0.5 p=0.9000 n=100
+REACH_MC who=student event=reach radius=1 p=0.9900 n=100
+REACH_MC who=student event=reach radius=1.5 p=1.0000 n=100
+REACH_MC who=student event=reach radius=2 p=1.0000 n=100
+REACH_MC who=student event=reach radius=3 p=1.0000 n=100
+VERIFY_INFO cw=[0.1, 0.3] q_raw=6 q_min=6 cells=1600
+VERIFY_UB cw=[0.1, 0.3] v_cert=0.0108 v_ub=26.1574
+REACH_INFO cw=[0.1, 0.3] p_reach=0.0000 p_safe=1.0000 radius=0.5 (0.9s)
+REACH_UB cw=[0.1, 0.3] p_reach=0.0000 p_reach_ub=1.0000 radius=0.5
+REACH_INFO cw=[0.1, 0.3] p_reach=0.0072 p_safe=1.0000 radius=1.0 (5.0s)
+REACH_UB cw=[0.1, 0.3] p_reach=0.0072 p_reach_ub=1.0000 radius=1.0
+REACH_INFO cw=[0.1, 0.3] p_reach=0.1262 p_safe=1.0000 radius=1.5 (117.1s)
+REACH_UB cw=[0.1, 0.3] p_reach=0.1262 p_reach_ub=1.0000 radius=1.5
+REACH_INFO cw=[0.1, 0.3] p_reach=0.3955 p_safe=1.0000 radius=2.0 (267.7s)
+REACH_UB cw=[0.1, 0.3] p_reach=0.3955 p_reach_ub=1.0000 radius=2.0
+RESULT,lightdark,qrc,0.1,6,22.638,4.829,4.260,7.108,13.769,8.780,0.0108,1,72.0,1016.9,linear

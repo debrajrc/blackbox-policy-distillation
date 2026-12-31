@@ -1,0 +1,89 @@
+============================================================
+  BENCHMARK: LightDark   (γ=0.95, H=40)
+============================================================
+
+  Teacher return : 24.307 ± 5.435
+  Random  return : 4.000 ± 6.697   (floor)
+
+  STAGE 2 — WHITE-BOX QBN (bits=2)
+qbn.py:138: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  running += float(loss) * len(xb)
+    [qbn] epoch    0  recon MSE = 1.0456
+    [qbn] epoch   80  recon MSE = 0.5300
+    [qbn] epoch  160  recon MSE = 0.5389
+    [qbn] epoch  240  recon MSE = 0.5014
+    [qbn] epoch  320  recon MSE = 0.4813
+    [qbn] epoch  399  recon MSE = 0.4754
+  [qbn] Bh=2 (cap 3^2=9) -> 9 reachable codes, |Q|=9, init=q6, 468 steps, action_map=linear
+    [qbn] round 0  |Q|=9  validation return = 20.986 ± 7.788
+    [qbn] CE round 1: queried teacher 512 steps (348 disagreements)
+    [qbn] epoch    0  recon MSE = 0.5434
+    [qbn] epoch   80  recon MSE = 0.5272
+    [qbn] epoch  160  recon MSE = 0.5244
+    [qbn] epoch  240  recon MSE = 0.5260
+    [qbn] epoch  320  recon MSE = 0.5227
+    [qbn] epoch  399  recon MSE = 0.5286
+  [qbn] Bh=2 (cap 3^2=9) -> 9 reachable codes, |Q|=9, init=q6, 980 steps, action_map=linear
+    [qbn] round 1  |Q|=9  validation return = 22.001 ± 7.162
+    [qbn] CE round 2: queried teacher 558 steps (384 disagreements)
+    [qbn] epoch    0  recon MSE = 0.5551
+    [qbn] epoch   80  recon MSE = 0.5426
+    [qbn] epoch  160  recon MSE = 0.5499
+    [qbn] epoch  240  recon MSE = 0.5865
+    [qbn] epoch  320  recon MSE = 0.5494
+    [qbn] epoch  399  recon MSE = 0.5465
+  [qbn] Bh=2 (cap 3^2=9) -> 9 reachable codes, |Q|=9, init=q6, 1538 steps, action_map=linear
+    [qbn] round 2  |Q|=9  validation return = 21.240 ± 7.713
+    [qbn] CE round 3: queried teacher 580 steps (399 disagreements)
+    [qbn] epoch    0  recon MSE = 0.5540
+    [qbn] epoch   80  recon MSE = 0.5433
+    [qbn] epoch  160  recon MSE = 0.5474
+    [qbn] epoch  240  recon MSE = 0.5361
+    [qbn] epoch  320  recon MSE = 0.5336
+    [qbn] epoch  399  recon MSE = 0.5489
+  [qbn] Bh=2 (cap 3^2=9) -> 9 reachable codes, |Q|=9, init=q6, 2118 steps, action_map=linear
+    [qbn] round 3  |Q|=9  validation return = 22.096 ± 7.379
+    [qbn] CE round 4: queried teacher 550 steps (360 disagreements)
+    [qbn] epoch    0  recon MSE = 0.5513
+    [qbn] epoch   80  recon MSE = 0.5560
+    [qbn] epoch  160  recon MSE = 0.5634
+    [qbn] epoch  240  recon MSE = 0.5695
+    [qbn] epoch  320  recon MSE = 0.6127
+    [qbn] epoch  399  recon MSE = 0.5997
+  [qbn] Bh=2 (cap 3^2=9) -> 9 reachable codes, |Q|=9, init=q6, 2668 steps, action_map=linear
+    [qbn] round 4  |Q|=9  validation return = 21.636 ± 7.028
+LEARN_STATS iterations=5 status=qbn Q=9 queries=0 query_steps=2668 ce_steps=1491
+QBN_DAGGER_TRACE r0:Q=9:ret=20.986±7.788 ; r1:Q=9:ret=22.001±7.162 ; r2:Q=9:ret=21.240±7.713 ; r3:Q=9:ret=22.096±7.379 ; r4:Q=9:ret=21.636±7.028
+
+  Distilled (qbn) in 14.5s   |Q|=9
+  Student return : 22.141 ± 7.205
+PHAT eta_frac=0.25 p_hat=0.7700 n=100 step_rate=0.4342 mean_err=0.2496 steps=737
+
+  STAGE 3 — pessimistic grid certificate (cw=[0.05, 0.15], threshold=0.0)
+  [LightDark] cells=6400 modes=1 |Q|=9->9 (minimised) entries=13757406 obs_slices=8 succ=box  built in 10536.0s
+    iter    0  delta=24.622746
+    iter   50  delta=0.009115
+    iter   92  delta=0.000960
+
+========================================================
+  LightDark — pessimistic grid certificate
+  cont-cells=6400×modes=1  |Q|=9->9  cw=[0.05, 0.15]
+  V_cert (q_init) = 4.2289   threshold 0.0  CERTIFIED ✓
+========================================================
+  cw=[0.05, 0.15]  V_cert=4.2289  CERTIFIED ✓  (10705.6s)
+VERIFY_INFO cw=[0.05, 0.15] q_raw=9 q_min=9 cells=6400
+REACH_INFO cw=[0.05, 0.15] p_reach=0.7243 p_safe=1.0000 radius=0.5 (1092.9s)
+REACH_INFO cw=[0.05, 0.15] p_reach=0.9999 p_safe=1.0000 radius=1.0 (1364.2s)
+REACH_INFO cw=[0.05, 0.15] p_reach=1.0000 p_safe=1.0000 radius=1.5 (1558.0s)
+REACH_INFO cw=[0.05, 0.15] p_reach=1.0000 p_safe=1.0000 radius=2.0 (1811.9s)
+REACH_INFO cw=[0.05, 0.15] p_reach=1.0000 p_safe=1.0000 radius=3.0 (2085.0s)
+
+============================================================
+  SUMMARY — LightDark
+============================================================
+  Random  :    4.000 ± 6.70
+  Student :   22.141 ± 7.21   (|Q|=9, distiller=qbn)
+  Teacher :   24.307 ± 5.44
+  V_cert  :    4.229   CERTIFIED ✓
+RESULT,lightdark,qbn,2,9,24.307,5.435,4.000,6.697,22.141,7.205,4.2289,1,14.5,10705.6,linear

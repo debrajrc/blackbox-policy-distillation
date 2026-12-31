@@ -1,0 +1,28 @@
+task=roomba_bumper env=roomba_bumper model=rppo_roomba2d_bumper_s0 n=10000 H=400 gamma=0.95 seed=0
+  teacher: 1000/10000  mean so far 4.5038  (2s)
+  teacher: 2000/10000  mean so far 4.6050  (5s)
+  teacher: 3000/10000  mean so far 4.5602  (7s)
+  teacher: 4000/10000  mean so far 4.5983  (9s)
+  teacher: 5000/10000  mean so far 4.6124  (12s)
+  teacher: 6000/10000  mean so far 4.6380  (14s)
+  teacher: 7000/10000  mean so far 4.6578  (16s)
+  teacher: 8000/10000  mean so far 4.6912  (19s)
+  teacher: 9000/10000  mean so far 4.6700  (21s)
+  teacher: 10000/10000  mean so far 4.6774  (23s)
+TEACHER_EVAL task=roomba_bumper who=teacher n=10000 H=400 gamma=0.95 mean=4.677367 sd=3.446082 se=0.034461 (23s)
+TEACHER_MC task=roomba_bumper who=teacher event=reach radius=native within=200 p=0.969000 n=10000
+TEACHER_MC task=roomba_bumper who=teacher event=reach radius=native within=400 p=0.969000 n=10000
+  uniform: 1000/10000  mean so far -6.8524  (5s)
+  uniform: 2000/10000  mean so far -6.7485  (9s)
+  uniform: 3000/10000  mean so far -6.7851  (14s)
+  uniform: 4000/10000  mean so far -6.7871  (18s)
+  uniform: 5000/10000  mean so far -6.8168  (23s)
+  uniform: 6000/10000  mean so far -6.8166  (27s)
+  uniform: 7000/10000  mean so far -6.7969  (32s)
+  uniform: 8000/10000  mean so far -6.8112  (37s)
+  uniform: 9000/10000  mean so far -6.8087  (41s)
+  uniform: 10000/10000  mean so far -6.7997  (46s)
+TEACHER_EVAL task=roomba_bumper who=uniform n=10000 H=400 gamma=0.95 mean=-6.799717 sd=4.142448 se=0.041424 (46s)
+TEACHER_MC task=roomba_bumper who=uniform event=reach radius=native within=200 p=0.152000 n=10000
+TEACHER_MC task=roomba_bumper who=uniform event=reach radius=native within=400 p=0.292700 n=10000
+DONE

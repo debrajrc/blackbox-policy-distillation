@@ -1,0 +1,81 @@
+============================================================
+  BENCHMARK: LightDark   (γ=0.95, H=40)
+============================================================
+
+  Teacher return : 24.834 ± 5.213
+REACH_MC who=teacher event=reach radius=0.5 p=1.0000 n=200
+REACH_MC who=teacher event=reach radius=1 p=1.0000 n=200
+REACH_MC who=teacher event=reach radius=1.5 p=1.0000 n=200
+REACH_MC who=teacher event=reach radius=2 p=1.0000 n=200
+REACH_MC who=teacher event=reach radius=3 p=1.0000 n=200
+  Random  return : 3.388 ± 6.137   (floor)
+
+  STAGE 2 — WHITE-BOX QBN (bits=2)
+qbn.py:138: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  running += float(loss) * len(xb)
+    [qbn] epoch    0  recon MSE = 1.0461
+    [qbn] epoch   80  recon MSE = 0.5516
+    [qbn] epoch  160  recon MSE = 0.5117
+    [qbn] epoch  240  recon MSE = 0.4879
+    [qbn] epoch  320  recon MSE = 0.4834
+    [qbn] epoch  399  recon MSE = 0.4829
+  [qbn] Bh=2 (cap 3^2=9) -> 9 reachable codes, |Q|=9, init=q8, 444 steps, action_map=linear
+    [qbn] round 0  |Q|=9  validation return = 22.189 ± 7.165
+    [qbn] CE round 1: queried teacher 584 steps (405 disagreements)
+    [qbn] epoch    0  recon MSE = 0.5424
+    [qbn] epoch   80  recon MSE = 0.5338
+    [qbn] epoch  160  recon MSE = 0.5418
+    [qbn] epoch  240  recon MSE = 0.5227
+    [qbn] epoch  320  recon MSE = 0.5338
+    [qbn] epoch  399  recon MSE = 0.5248
+  [qbn] Bh=2 (cap 3^2=9) -> 9 reachable codes, |Q|=9, init=q8, 1028 steps, action_map=linear
+    [qbn] round 1  |Q|=9  validation return = 21.107 ± 7.564
+    [qbn] CE round 2: queried teacher 633 steps (448 disagreements)
+    [qbn] epoch    0  recon MSE = 0.5546
+    [qbn] epoch   80  recon MSE = 0.5339
+    [qbn] epoch  160  recon MSE = 0.5394
+    [qbn] epoch  240  recon MSE = 0.5427
+    [qbn] epoch  320  recon MSE = 0.5407
+    [qbn] epoch  399  recon MSE = 0.5391
+  [qbn] Bh=2 (cap 3^2=9) -> 9 reachable codes, |Q|=9, init=q8, 1661 steps, action_map=linear
+    [qbn] round 2  |Q|=9  validation return = 22.604 ± 6.703
+    [qbn] CE round 3: queried teacher 566 steps (389 disagreements)
+    [qbn] epoch    0  recon MSE = 0.5608
+    [qbn] epoch   80  recon MSE = 0.5547
+    [qbn] epoch  160  recon MSE = 0.5641
+    [qbn] epoch  240  recon MSE = 0.5550
+    [qbn] epoch  320  recon MSE = 0.5707
+    [qbn] epoch  399  recon MSE = 0.5672
+  [qbn] Bh=2 (cap 3^2=9) -> 9 reachable codes, |Q|=9, init=q8, 2227 steps, action_map=linear
+    [qbn] round 3  |Q|=9  validation return = 21.637 ± 7.326
+    [qbn] CE round 4: queried teacher 626 steps (435 disagreements)
+    [qbn] epoch    0  recon MSE = 0.5734
+    [qbn] epoch   80  recon MSE = 0.5595
+    [qbn] epoch  160  recon MSE = 0.5681
+    [qbn] epoch  240  recon MSE = 0.5682
+    [qbn] epoch  320  recon MSE = 0.5696
+    [qbn] epoch  399  recon MSE = 0.5743
+  [qbn] Bh=2 (cap 3^2=9) -> 9 reachable codes, |Q|=9, init=q8, 2853 steps, action_map=linear
+    [qbn] round 4  |Q|=9  validation return = 21.427 ± 7.466
+LEARN_STATS iterations=5 status=qbn Q=9 queries=0 query_steps=2853 ce_steps=1677
+QBN_DAGGER_TRACE r0:Q=9:ret=22.189±7.165 ; r1:Q=9:ret=21.107±7.564 ; r2:Q=9:ret=22.604±6.703 ; r3:Q=9:ret=21.637±7.326 ; r4:Q=9:ret=21.427±7.466
+
+  Distilled (qbn) in 15.7s   |Q|=9
+  Student return : 22.911 ± 7.259
+REACH_MC who=student event=reach radius=0.5 p=1.0000 n=200
+REACH_MC who=student event=reach radius=1 p=1.0000 n=200
+REACH_MC who=student event=reach radius=1.5 p=1.0000 n=200
+REACH_MC who=student event=reach radius=2 p=1.0000 n=200
+REACH_MC who=student event=reach radius=3 p=1.0000 n=200
+
+  STAGE 3 — SKIPPED (--no-verify): reporting Student return only, v_cert=nan
+
+============================================================
+  SUMMARY — LightDark
+============================================================
+  Random  :    3.388 ± 6.14
+  Student :   22.911 ± 7.26   (|Q|=9, distiller=qbn)
+  Teacher :   24.834 ± 5.21
+  V_cert  :      nan   NOT ✗
+RESULT,lightdark,qbn,2,9,24.834,5.213,3.388,6.137,22.911,7.259,nan,0,15.7,0.0,linear

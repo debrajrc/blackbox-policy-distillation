@@ -1,0 +1,51 @@
+============================================================
+  BENCHMARK: ComboCorridor(k=2)   (γ=0.97, H=100)
+============================================================
+
+  Teacher return : 20.511 ± 7.952
+  Random  return : 8.238 ± 8.166   (floor)
+
+  STAGE 2 — QRC quantized recurrent controller (Bh=4, |Q|<=3^4, recurrent behavioural cloning)
+    [qrc] round 0 [BC(before)]  MSE=0.0013  |Q|=32  eval return = 20.205 ± 7.192  (data steps=6000)
+    [qrc] DAgger round 0: queried teacher 6000 steps, 655 CEs, aggregated 60 trajs / 6000 steps
+    [qrc] round 1 [CE1]  MSE=0.0008  |Q|=38  eval return = 20.478 ± 7.013  (data steps=12000)
+    [qrc] DAgger round 1: queried teacher 6000 steps, 190 CEs, aggregated 60 trajs / 6000 steps
+    [qrc] round 2 [CE2]  MSE=0.0006  |Q|=44  eval return = 20.481 ± 6.994  (data steps=18000)
+    [qrc] DAgger round 2: queried teacher 6000 steps, 153 CEs, aggregated 60 trajs / 6000 steps
+    [qrc] round 3 [CE3]  MSE=0.0006  |Q|=44  eval return = 20.502 ± 7.045  (data steps=24000)
+    [qrc] DAgger round 3: queried teacher 6000 steps, 101 CEs, aggregated 60 trajs / 6000 steps
+    [qrc] round 4 [CE4(after)]  MSE=0.0005  |Q|=45  eval return = 20.471 ± 7.007  (data steps=30000)
+  [qrc] Bh=4 (cap 3^4=81) recurrent-BC memory -> 45 reachable codes, |Q|=44, init=q40, 30000 steps (dagger_rounds=4, ce_only=False), action_map=linear
+LEARN_STATS iterations=5 status=qrc Q=44 time=112.0 queries=0 query_steps=30000 ce_steps=1099
+QRC_DAGGER_TRACE r0(BC(before)):Q=32:ret=20.205±7.192 ; r1(CE1):Q=38:ret=20.478±7.013 ; r2(CE2):Q=44:ret=20.481±6.994 ; r3(CE3):Q=44:ret=20.502±7.045 ; r4(CE4(after)):Q=45:ret=20.471±7.007
+
+  Distilled (qrc) in 112.0s   |Q|=44
+  Student return : 20.532 ± 8.110
+
+  STAGE 3 — pessimistic grid certificate (cw=0.005, threshold=0.0)
+  [ComboCorridor(k=2)] cells=400 modes=4 |Q|=44->44 (minimised) entries=5020127 obs_slices=8 succ=box  built in 2756.0s
+    iter    0  delta=0.999885
+    iter   50  delta=0.218009
+    iter  100  delta=0.047540
+    iter  150  delta=0.010367
+    iter  200  delta=0.002261
+    iter  227  delta=0.000993
+
+========================================================
+  ComboCorridor(k=2) — pessimistic grid certificate
+  cont-cells=400×modes=4  |Q|=44->44  cw=0.005
+  V_cert (q_init) = 20.2060   threshold 0.0  CERTIFIED ✓
+  V_ub   (q_init) = 21.8631
+========================================================
+  cw=0.005  V_cert=20.2060  CERTIFIED ✓  (3021.2s)
+VERIFY_INFO cw=0.005 q_raw=44 q_min=44 cells=400
+VERIFY_UB cw=0.005 v_cert=20.2060 v_ub=21.8631
+
+============================================================
+  SUMMARY — ComboCorridor(k=2)
+============================================================
+  Random  :    8.238 ± 8.17
+  Student :   20.532 ± 8.11   (|Q|=44, distiller=qrc)
+  Teacher :   20.511 ± 7.95
+  V_cert  :   20.206   CERTIFIED ✓
+RESULT,combo,qrc,3,44,20.511,7.952,8.238,8.166,20.532,8.110,20.2060,1,112.0,3021.2,linear

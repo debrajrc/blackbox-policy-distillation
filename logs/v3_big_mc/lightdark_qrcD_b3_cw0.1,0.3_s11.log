@@ -1,0 +1,44 @@
+============================================================
+  BENCHMARK: LightDark   (γ=0.95, H=40)
+============================================================
+
+  Teacher return : 24.834 ± 5.213
+REACH_MC who=teacher event=reach radius=0.5 p=1.0000 n=200
+REACH_MC who=teacher event=reach radius=1 p=1.0000 n=200
+REACH_MC who=teacher event=reach radius=1.5 p=1.0000 n=200
+REACH_MC who=teacher event=reach radius=2 p=1.0000 n=200
+REACH_MC who=teacher event=reach radius=3 p=1.0000 n=200
+  Random  return : 3.777 ± 6.461   (floor)
+
+  STAGE 2 — QRC quantized recurrent controller (Bh=3, |Q|<=3^3, recurrent behavioural cloning)
+    [qrc] round 0 [BC(before)]  MSE=0.0845  |Q|=19  eval return = 23.534 ± 6.630  (data steps=444)
+    [qrc] DAgger round 0: queried teacher 356 steps, 162 CEs, aggregated 60 trajs / 356 steps
+    [qrc] round 1 [CE1]  MSE=0.0626  |Q|=23  eval return = 22.726 ± 7.659  (data steps=800)
+    [qrc] DAgger round 1: queried teacher 467 steps, 205 CEs, aggregated 60 trajs / 467 steps
+    [qrc] round 2 [CE2]  MSE=0.0694  |Q|=25  eval return = 23.132 ± 6.725  (data steps=1267)
+    [qrc] DAgger round 2: queried teacher 446 steps, 205 CEs, aggregated 60 trajs / 446 steps
+    [qrc] round 3 [CE3]  MSE=0.0683  |Q|=26  eval return = 22.903 ± 6.885  (data steps=1713)
+    [qrc] DAgger round 3: queried teacher 555 steps, 264 CEs, aggregated 60 trajs / 555 steps
+    [qrc] round 4 [CE4(after)]  MSE=0.0738  |Q|=27  eval return = 23.230 ± 6.783  (data steps=2268)
+  [qrc] Bh=3 (cap 3^3=27) recurrent-BC memory -> 27 reachable codes, |Q|=19, init=q26, 2268 steps (dagger_rounds=4, ce_only=False), action_map=linear
+LEARN_STATS iterations=5 status=qrc Q=19 time=21.9 queries=0 query_steps=2268 ce_steps=836
+QRC_DAGGER_TRACE r0(BC(before)):Q=19:ret=23.534±6.630 ; r1(CE1):Q=23:ret=22.726±7.659 ; r2(CE2):Q=25:ret=23.132±6.725 ; r3(CE3):Q=26:ret=22.903±6.885 ; r4(CE4(after)):Q=27:ret=23.230±6.783
+
+  Distilled (qrc) in 21.9s   |Q|=19
+  Student return : 23.359 ± 6.811
+REACH_MC who=student event=reach radius=0.5 p=1.0000 n=200
+REACH_MC who=student event=reach radius=1 p=1.0000 n=200
+REACH_MC who=student event=reach radius=1.5 p=1.0000 n=200
+REACH_MC who=student event=reach radius=2 p=1.0000 n=200
+REACH_MC who=student event=reach radius=3 p=1.0000 n=200
+
+  STAGE 3 — SKIPPED (--no-verify): reporting Student return only, v_cert=nan
+
+============================================================
+  SUMMARY — LightDark
+============================================================
+  Random  :    3.777 ± 6.46
+  Student :   23.359 ± 6.81   (|Q|=19, distiller=qrc)
+  Teacher :   24.834 ± 5.21
+  V_cert  :      nan   NOT ✗
+RESULT,lightdark,qrc,3,19,24.834,5.213,3.777,6.461,23.359,6.811,nan,0,21.9,0.0,linear

@@ -1,0 +1,44 @@
+task=lightdark env=lightdark model=rppo_lightdark_s0 n=10000 H=400 gamma=0.95 seed=0
+  teacher: 1000/10000  mean so far 24.6055  (2s)
+  teacher: 2000/10000  mean so far 24.6609  (3s)
+  teacher: 3000/10000  mean so far 24.7097  (5s)
+  teacher: 4000/10000  mean so far 24.6447  (7s)
+  teacher: 5000/10000  mean so far 24.5712  (9s)
+  teacher: 6000/10000  mean so far 24.5473  (11s)
+  teacher: 7000/10000  mean so far 24.5430  (13s)
+  teacher: 8000/10000  mean so far 24.5122  (14s)
+  teacher: 9000/10000  mean so far 24.5145  (16s)
+  teacher: 10000/10000  mean so far 24.4987  (18s)
+TEACHER_EVAL task=lightdark who=teacher n=10000 H=400 gamma=0.95 mean=24.498718 sd=5.198923 se=0.051989 (18s)
+TEACHER_MC task=lightdark who=teacher event=reach radius=0.5 within=200 p=1.000000 n=10000
+TEACHER_MC task=lightdark who=teacher event=reach radius=0.5 within=400 p=1.000000 n=10000
+TEACHER_MC task=lightdark who=teacher event=reach radius=1 within=200 p=1.000000 n=10000
+TEACHER_MC task=lightdark who=teacher event=reach radius=1 within=400 p=1.000000 n=10000
+TEACHER_MC task=lightdark who=teacher event=reach radius=1.5 within=200 p=1.000000 n=10000
+TEACHER_MC task=lightdark who=teacher event=reach radius=1.5 within=400 p=1.000000 n=10000
+TEACHER_MC task=lightdark who=teacher event=reach radius=2 within=200 p=1.000000 n=10000
+TEACHER_MC task=lightdark who=teacher event=reach radius=2 within=400 p=1.000000 n=10000
+TEACHER_MC task=lightdark who=teacher event=reach radius=3 within=200 p=1.000000 n=10000
+TEACHER_MC task=lightdark who=teacher event=reach radius=3 within=400 p=1.000000 n=10000
+  uniform: 1000/10000  mean so far 4.0015  (3s)
+  uniform: 2000/10000  mean so far 3.8376  (6s)
+  uniform: 3000/10000  mean so far 3.8547  (9s)
+  uniform: 4000/10000  mean so far 3.7897  (12s)
+  uniform: 5000/10000  mean so far 3.7955  (15s)
+  uniform: 6000/10000  mean so far 3.8310  (18s)
+  uniform: 7000/10000  mean so far 3.8162  (21s)
+  uniform: 8000/10000  mean so far 3.7632  (24s)
+  uniform: 9000/10000  mean so far 3.7599  (27s)
+  uniform: 10000/10000  mean so far 3.7464  (30s)
+TEACHER_EVAL task=lightdark who=uniform n=10000 H=400 gamma=0.95 mean=3.746387 sd=6.731957 se=0.067320 (30s)
+TEACHER_MC task=lightdark who=uniform event=reach radius=0.5 within=200 p=0.656400 n=10000
+TEACHER_MC task=lightdark who=uniform event=reach radius=0.5 within=400 p=0.857400 n=10000
+TEACHER_MC task=lightdark who=uniform event=reach radius=1 within=200 p=0.806700 n=10000
+TEACHER_MC task=lightdark who=uniform event=reach radius=1 within=400 p=0.946600 n=10000
+TEACHER_MC task=lightdark who=uniform event=reach radius=1.5 within=200 p=0.891700 n=10000
+TEACHER_MC task=lightdark who=uniform event=reach radius=1.5 within=400 p=0.979300 n=10000
+TEACHER_MC task=lightdark who=uniform event=reach radius=2 within=200 p=0.948000 n=10000
+TEACHER_MC task=lightdark who=uniform event=reach radius=2 within=400 p=0.993600 n=10000
+TEACHER_MC task=lightdark who=uniform event=reach radius=3 within=200 p=0.993900 n=10000
+TEACHER_MC task=lightdark who=uniform event=reach radius=3 within=400 p=0.999600 n=10000
+DONE

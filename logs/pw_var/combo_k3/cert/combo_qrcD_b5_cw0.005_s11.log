@@ -1,0 +1,5 @@
+# distill-once-verify-many  grid=0.005  distilled_in=195.4s  |Q|=22  Student 13.442±10.001
+PHAT eta_frac=0.25 p_hat=1.0000 n=100 step_rate=0.4014 mean_err=0.2223 steps=10000
+VERIFY_INFO cw=0.005 q_raw=22 q_min=22 cells=400
+VERIFY_UB cw=0.005 v_cert=10.2153 v_ub=15.5667
+RESULT,combo,qrc,0.1,22,21.125,3.301,7.613,7.192,13.442,10.001,10.2153,1,195.4,1033.5,linear

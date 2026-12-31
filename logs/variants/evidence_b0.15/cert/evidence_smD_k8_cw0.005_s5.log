@@ -1,0 +1,181 @@
+============================================================
+  BENCHMARK: EvidenceCorridor   (γ=0.95, H=40)
+============================================================
+
+  Teacher return : 17.519 ± 1.985
+  Random  return : 4.799 ± 3.460   (floor)
+
+  STAGE 2 — BLACK-BOX STATE-MACHINE SYNTHESIS (Inala et al. 2020 student, K=8 modes, proportional grammar, max 2 tests/switch)
+  [statemachine] grammar=proportional  max_tests=2  K=8 (used 8)  segments=87 over 60 episodes  beta=0.0100  loglik=7028.3
+    m_s: -> m1 by default
+       -> m2 if (o[1]>=0.082 ? Switch : Stay)
+       -> m5 if (o[0]>=1.300 ? Switch : Stay)
+       -> m3 if (o[0]<=-0.947 ? Switch : Stay)
+       -> m4 if (o[0]>=0.916 ? Switch : Stay)
+       -> m6 if (o[0]<=-0.947 ? Switch : Stay)
+       -> m7 if (o[0]<=-0.947 ? Switch : Stay)
+    m0: a=[2.973]*o[1]+[0.125]
+       -> m2 if (o[1]<=-0.044 ? Switch : Stay)
+    m1: a=[0.0]*o[1]+[-0.2]
+       -> m2 if (o[0]>=0.436 ? (o[0]>=1.185 ? Switch : Stay) : Stay)
+    m2: a=[0.0]*o[0]+[0.2]
+       -> m1 if (o[0]<=-0.298 ? (o[0]<=-1.342 ? Switch : Stay) : Stay)
+    m3: a=[0.838]*o[1]+[0.005]
+       -> m1 if (o[0]<=-0.111 ? Switch : Stay)
+       -> m2 if (o[1]<=-0.250 ? Switch : Stay)
+    m4: a=[1.656]*o[1]+[-0.083]
+       -> m1 if (o[0]<=-0.298 ? Switch : Stay)
+    m5: a=[2.528]*o[1]+[-0.029]
+       -> m1 if (o[1]>=0.061 ? Switch : Stay)
+       -> m0 if (o[1]>=0.163 ? Switch : Stay)
+       -> m2 if (o[1]<=-0.099 ? Switch : Stay)
+    m6: a=[-0.749]*o[0]+[-0.268]
+       -> m1 if (o[0]<=-0.298 ? Switch : Stay)
+    m7: a=[0.491]*o[1]+[0.128]
+       -> m1 if (o[0]>=0.285 ? Switch : Stay)
+    [statemachine] round 0  |Q|=9  validation return = 11.863 ± 6.890
+    [statemachine] CE round 1: queried teacher 2400 steps (983 disagreements)
+  [statemachine] grammar=proportional  max_tests=2  K=8 (used 8)  segments=187 over 120 episodes  beta=0.0100  loglik=13968.2
+    m_s: -> m2 by default
+       -> m0 if (o[1]>=0.137 ? Switch : Stay)
+       -> m7 if (o[0]<=-1.221 ? Switch : Stay)
+       -> m5 if (o[0]<=-0.745 ? Switch : Stay)
+       -> m1 if (o[0]<=-0.819 ? Switch : Stay)
+       -> m3 if (o[0]<=-0.745 ? Switch : Stay)
+       -> m4 if (o[0]<=-0.745 ? Switch : Stay)
+       -> m6 if (o[0]<=-0.745 ? Switch : Stay)
+    m0: a=[0.0]*o[0]+[0.2]
+    m1: a=[0.879]*o[1]+[-0.04]
+       -> m2 if (o[1]>=0.168 ? Switch : Stay)
+       -> m0 if (o[0]<=-1.221 ? Switch : Stay)
+    m2: a=[0.0]*o[1]+[-0.2]
+       -> m0 if (o[1]>=0.327 ? (o[0]>=-0.694 ? Switch : Stay) : Stay)
+    m3: a=[0.635]*o[1]+[0.101]
+       -> m2 if (o[0]>=0.539 ? Switch : Stay)
+       -> m7 if (o[1]<=-0.379 ? Switch : Stay)
+    m4: a=[0.918]*o[1]+[-0.032]
+       -> m0 if (o[0]<=-0.976 ? Switch : Stay)
+       -> m2 if (o[1]>=0.327 ? Switch : Stay)
+    m5: a=[0.918]*o[1]+[-0.032]
+       -> m2 if (o[1]>=0.327 ? Switch : Stay)
+       -> m0 if (o[0]<=-0.976 ? Switch : Stay)
+    m6: a=[0.914]*o[1]+[0.024]
+       -> m0 if (o[0]<=-1.221 ? Switch : Stay)
+       -> m7 if (o[1]<=-0.311 ? Switch : Stay)
+       -> m2 if (o[1]>=0.388 ? Switch : Stay)
+    m7: a=[0.0]*o[1]+[0.2]
+       -> m2 if (o[1]<=-0.265 ? Switch : Stay)
+    [statemachine] round 1  |Q|=9  validation return = 12.270 ± 5.973
+    [statemachine] CE round 2: queried teacher 2400 steps (396 disagreements)
+  [statemachine] grammar=proportional  max_tests=2  K=8 (used 6)  segments=268 over 180 episodes  beta=0.0100  loglik=20977.5
+    m_s: -> m0 by default
+       -> m1 if (o[1]>=0.124 ? Switch : Stay)
+       -> m4 if (o[0]>=1.334 ? Switch : Stay)
+       -> m5 if (o[0]<=-0.770 ? Switch : Stay)
+       -> m3 if (o[0]<=-0.770 ? Switch : Stay)
+       -> m2 if (o[0]<=-1.155 ? Switch : Stay)
+    m0: a=[0.0]*o[1]+[-0.2]
+       -> m1 if (o[1]>=0.498 ? (o[0]>=-0.395 ? Switch : Stay) : Stay)
+    m1: a=[0.0]*o[1]+[0.2]
+    m2: a=[0.387]*o[1]+[-0.064]
+       -> m0 if (o[1]>=0.316 ? Switch : Stay)
+       -> m1 if (o[0]<=-0.770 ? Switch : Stay)
+    m3: a=[0.813]*o[1]+[0.008]
+       -> m0 if (o[1]>=0.316 ? Switch : Stay)
+       -> m1 if (o[0]<=-1.338 ? Switch : Stay)
+    m4: a=[0.0]*o[1]+[0.2]
+       -> m0 if (o[1]<=-0.028 ? Switch : Stay)
+    m5: a=[0.812]*o[1]+[0.009]
+       -> m0 if (o[1]>=0.316 ? Switch : Stay)
+       -> m1 if (o[0]<=-1.338 ? Switch : Stay)
+    [statemachine] round 2  |Q|=7  validation return = 11.102 ± 7.225
+    [statemachine] CE round 3: queried teacher 2400 steps (450 disagreements)
+  [statemachine] grammar=proportional  max_tests=2  K=8 (used 7)  segments=361 over 240 episodes  beta=0.0100  loglik=27915.3
+    m_s: -> m1 by default
+       -> m0 if (o[1]>=0.045 ? Switch : Stay)
+       -> m7 if (o[0]<=-0.679 ? Switch : Stay)
+       -> m4 if (o[0]>=0.835 ? Switch : Stay)
+       -> m2 if (o[0]>=0.835 ? Switch : Stay)
+       -> m3 if (o[0]>=0.835 ? Switch : Stay)
+       -> m5 if (o[0]<=-0.993 ? Switch : Stay)
+    m0: a=[0.0]*o[1]+[0.2]
+       -> m1 if (o[1]<=-0.502 ? (o[0]<=0.266 ? Switch : Stay) : Stay)
+    m1: a=[0.0]*o[1]+[-0.2]
+       -> m0 if (o[1]>=0.491 ? (o[0]>=-0.272 ? Switch : Stay) : Stay)
+    m2: a=[0.747]*o[1]+[-0.001]
+       -> m1 if (o[1]>=0.307 ? Switch : Stay)
+       -> m0 if (o[1]<=-0.425 ? Switch : Stay)
+    m3: a=[0.772]*o[1]+[0.008]
+       -> m1 if (o[1]>=0.307 ? Switch : Stay)
+       -> m0 if (o[1]<=-0.390 ? Switch : Stay)
+    m4: a=[0.773]*o[1]+[0.008]
+       -> m0 if (o[1]<=-0.390 ? Switch : Stay)
+       -> m1 if (o[1]>=0.307 ? Switch : Stay)
+    m5: a=[0.485]*o[1]+[-0.063]
+       -> m1 if (o[1]>=0.374 ? Switch : Stay)
+       -> m0 if (o[1]<=-0.328 ? Switch : Stay)
+    m7: a=[0.87]*o[1]+[-0.012]
+       -> m1 if (o[1]>=0.307 ? Switch : Stay)
+       -> m0 if (o[1]<=-0.390 ? Switch : Stay)
+    [statemachine] round 3  |Q|=8  validation return = 12.655 ± 6.384
+    [statemachine] CE round 4: queried teacher 2400 steps (514 disagreements)
+  [statemachine] grammar=proportional  max_tests=2  K=8 (used 8)  segments=449 over 300 episodes  beta=0.0100  loglik=34912.6
+    m_s: -> m1 by default
+       -> m0 if (o[1]>=0.047 ? Switch : Stay)
+       -> m6 if (o[0]<=-0.770 ? Switch : Stay)
+       -> m5 if (o[0]<=-0.770 ? Switch : Stay)
+       -> m7 if (o[0]<=-0.770 ? Switch : Stay)
+       -> m2 if (o[0]<=-1.117 ? Switch : Stay)
+       -> m3 if (o[0]<=-0.956 ? Switch : Stay)
+       -> m4 if (o[0]>=1.316 ? Switch : Stay)
+    m0: a=[0.0]*o[1]+[0.2]
+       -> m1 if (o[1]<=-0.507 ? (o[0]<=0.263 ? Switch : Stay) : Stay)
+    m1: a=[0.0]*o[1]+[-0.2]
+       -> m0 if (o[1]>=0.497 ? (o[0]>=-0.284 ? Switch : Stay) : Stay)
+    m2: a=[0.465]*o[1]+[-0.056]
+       -> m1 if (o[1]>=0.309 ? Switch : Stay)
+       -> m0 if (o[1]<=-0.328 ? Switch : Stay)
+    m3: a=[0.708]*o[1]+[-0.023]
+       -> m1 if (o[1]>=0.309 ? Switch : Stay)
+       -> m0 if (o[1]<=-0.328 ? Switch : Stay)
+    m4: a=[-2.431]*o[1]+[0.361]
+       -> m1 if (o[1]<=0.147 ? Switch : Stay)
+    m5: a=[0.816]*o[1]+[-0.0]
+       -> m1 if (o[1]>=0.299 ? Switch : Stay)
+       -> m0 if (o[1]<=-0.390 ? Switch : Stay)
+    m6: a=[0.814]*o[1]+[0.015]
+       -> m1 if (o[1]>=0.309 ? Switch : Stay)
+       -> m0 if (o[1]<=-0.425 ? Switch : Stay)
+    m7: a=[0.816]*o[1]+[-0.0]
+       -> m0 if (o[1]<=-0.390 ? Switch : Stay)
+       -> m1 if (o[1]>=0.299 ? Switch : Stay)
+    [statemachine] round 4  |Q|=9  validation return = 12.497 ± 6.496
+LEARN_STATS iterations=5 status=statemachine Q=8 time=599.6 queries=0 query_steps=12000 ce_steps=2343
+PSM_DAGGER_TRACE r0:Q=9:ret=11.863±6.890 ; r1:Q=9:ret=12.270±5.973 ; r2:Q=7:ret=11.102±7.225 ; r3:Q=8:ret=12.655±6.384 ; r4:Q=9:ret=12.497±6.496
+
+  Distilled (statemachine) in 599.6s   |Q|=8
+  Student return : 14.605 ± 7.496
+
+  STAGE 3 — pessimistic grid certificate (cw=0.005, threshold=0.0)
+  [EvidenceCorridor] cells=400 modes=2 |Q|=8->5 (minimised) entries=57820 obs_slices=8 succ=box  built in 19.7s
+    iter    0  delta=0.999615
+    iter   50  delta=0.076915
+    iter  100  delta=0.005918
+    iter  135  delta=0.000983
+
+========================================================
+  EvidenceCorridor — pessimistic grid certificate
+  cont-cells=400×modes=2  |Q|=8->5  cw=0.005
+  V_cert (q_init) = 14.2717   threshold 0.0  CERTIFIED ✓
+========================================================
+  cw=0.005  V_cert=14.2717  CERTIFIED ✓  (20.1s)
+VERIFY_INFO cw=0.005 q_raw=8 q_min=5 cells=400
+
+============================================================
+  SUMMARY — EvidenceCorridor
+============================================================
+  Random  :    4.799 ± 3.46
+  Student :   14.605 ± 7.50   (|Q|=8, distiller=statemachine)
+  Teacher :   17.519 ± 1.99
+  V_cert  :   14.272   CERTIFIED ✓
+RESULT,evidence,statemachine,8,8,17.519,1.985,4.799,3.460,14.605,7.496,14.2717,1,599.6,20.1,linear

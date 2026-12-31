@@ -1,0 +1,54 @@
+============================================================
+  BENCHMARK: EvidenceCorridor   (γ=0.95, H=40)
+============================================================
+
+  Teacher return : 15.734 ± 4.370
+  Random  return : 4.560 ± 3.646   (floor)
+
+  STAGE 2 — QRC quantized recurrent controller (Bh=7, |Q|<=3^7, recurrent behavioural cloning)
+    [qrc] round 0 [BC(before)]  MSE=0.0015  |Q|=51  eval return = 12.250 ± 5.439  (data steps=2400)
+    [qrc] DAgger round 0: queried teacher 2400 steps, 147 CEs, aggregated 60 trajs / 2400 steps
+venv/lib/python3.12/site-packages/sklearn/tree/_classes.py:297: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+    [qrc] round 1 [CE1]  MSE=0.0013  |Q|=64  eval return = 12.374 ± 5.259  (data steps=4800)
+    [qrc] DAgger round 1: queried teacher 2400 steps, 141 CEs, aggregated 60 trajs / 2400 steps
+    [qrc] round 2 [CE2]  MSE=0.0015  |Q|=72  eval return = 12.604 ± 4.992  (data steps=7200)
+    [qrc] DAgger round 2: queried teacher 2400 steps, 104 CEs, aggregated 60 trajs / 2400 steps
+venv/lib/python3.12/site-packages/sklearn/tree/_classes.py:297: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+venv/lib/python3.12/site-packages/sklearn/tree/_classes.py:297: UserWarning: The number of unique classes is greater than 50% of the number of samples. `y` could represent a regression problem, not a classification problem.
+  check_classification_targets(y)
+    [qrc] round 3 [CE3]  MSE=0.0014  |Q|=84  eval return = 12.630 ± 4.979  (data steps=9600)
+    [qrc] DAgger round 3: queried teacher 2400 steps, 86 CEs, aggregated 60 trajs / 2400 steps
+    [qrc] round 4 [CE4(after)]  MSE=0.0012  |Q|=70  eval return = 12.739 ± 4.950  (data steps=12000)
+  [qrc] Bh=7 (cap 3^7=2187) recurrent-BC memory -> 70 reachable codes, |Q|=70, init=q1112, 12000 steps (dagger_rounds=4, ce_only=False), action_map=linear
+LEARN_STATS iterations=5 status=qrc Q=70 time=28.7 queries=0 query_steps=12000 ce_steps=478
+QRC_DAGGER_TRACE r0(BC(before)):Q=51:ret=12.250±5.439 ; r1(CE1):Q=64:ret=12.374±5.259 ; r2(CE2):Q=72:ret=12.604±4.992 ; r3(CE3):Q=84:ret=12.630±4.979 ; r4(CE4(after)):Q=70:ret=12.739±4.950
+
+  Distilled (qrc) in 28.7s   |Q|=70
+  Student return : 15.681 ± 4.338
+
+  STAGE 3 — pessimistic grid certificate (cw=0.005, threshold=0.0)
+  [EvidenceCorridor] cells=400 modes=2 |Q|=70->70 (minimised) entries=1516605 obs_slices=8 succ=box  built in 612.1s
+    iter    0  delta=0.999615
+    iter   50  delta=0.076832
+    iter  100  delta=0.005912
+    iter  135  delta=0.000982
+
+========================================================
+  EvidenceCorridor — pessimistic grid certificate
+  cont-cells=400×modes=2  |Q|=70->70  cw=0.005
+  V_cert (q_init) = 15.0343   threshold 0.0  CERTIFIED ✓
+========================================================
+  cw=0.005  V_cert=15.0343  CERTIFIED ✓  (626.4s)
+VERIFY_INFO cw=0.005 q_raw=70 q_min=70 cells=400
+REACH_INFO cw=0.005 p_reach=0.8395 p_safe=0.8396 radius=0.1 (1227.6s)
+
+============================================================
+  SUMMARY — EvidenceCorridor
+============================================================
+  Random  :    4.560 ± 3.65
+  Student :   15.681 ± 4.34   (|Q|=70, distiller=qrc)
+  Teacher :   15.734 ± 4.37
+  V_cert  :   15.034   CERTIFIED ✓
+RESULT,evidence,qrc,3,70,15.734,4.370,4.560,3.646,15.681,4.338,15.0343,1,28.7,626.4,linear
