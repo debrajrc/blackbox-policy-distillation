@@ -1,4 +1,4 @@
-# Code and logs: Black-Box Distillation of POMDP Controllers into Certified Symbolic Policies
+# Black-Box Distillation of POMDP Controllers into Certified Symbolic Policies
 
 This repository contains the code and the experiment logs behind every table and figure of the experiments
 (Section 5 and Appendix D): the ten tasks — the corridor (k = 1, the T-maze, and the combination corridor
@@ -210,7 +210,7 @@ python lightdark.py --train --seed 0 --timesteps 400000 --model rppo_lightdark_s
 
 ## Use of AI tools
 
-An AI coding assistant was used to help write and debug the code in this repository. The authors are
+An AI coding assistant was used to help write, debug and clean-up the code in this repository. The authors are
 responsible for the code and for the reported results.
 
 ## Licence
